@@ -81,27 +81,26 @@ The regulatory significance is the inverse of Incidents #1–#4. Here, **binding
 
 ## 3. Horizon 1: Technical & Operational Feature Matrix (Incident #5 Lens)
 
-| # | Dimension | NIST AI RMF / 600-1 | EU AI Act (2024/1689) | UNESCO (2021) | ISO/IEC 42001 | OECD (2024) | UK AISI | India MeitY (2025) | China CAC (2023) |
-|---|---|---|---|---|---|---|---|---|---|
-| **1** | **Domain-specific clinical validation before deployment** | 🟡 **2**<br>MEASURE 2.3, 600-1 §2.3 | ✅ **4**<br>Art. 9, Art. 15(1)-(3) | ❌ **0**<br>*None* | ✅ **4**<br>A.6, Cl. 8.1 | 🟠 **1**<br>Principle 1.4 | 🟠 **1**<br>Evaluation remit (non-clinical) | 🟡 **2**<br>Part 2.4 (testing) | 🟡 **2**<br>Art. 17 |
-| **2** | **High-risk / medical-device classification and gatekeeping** | 🟠 **1**<br>MAP risk framing only | ✅ **4**<br>Art. 6(1), Annex I (MDR 2017/745) | ❌ **0**<br>*None* | 🟠 **1**<br>Cl. 4.2 context only | ❌ **0**<br>*None* | ❌ **0**<br>*None* | ✅ **4**<br>Medical Devices Rules 2017 (SaMD) | 🟠 **1**<br>NMPA remit (outside Measures) |
-| **3** | **Human oversight of machine-drafted clinical content** | 🟡 **2**<br>GOVERN 3.2, 600-1 §2.2 | ✅ **4**<br>Art. 14(1), Art. 14(4), Art. 26 | 🟡 **2**<br>Human Oversight and Determination | ✅ **4**<br>A.9.1 | 🟡 **2**<br>Principle 1.4(b) | ❌ **0**<br>*None* | 🟡 **2**<br>Sutra 2 (HITL) | 🟡 **2**<br>Art. 14 |
-| **4** | **Confidence signalling, uncertainty and abstention** | 🟡 **2**<br>MEASURE 2.6, 600-1 confabulation | 🟡 **2**<br>Art. 13(3), Art. 15(3) | ❌ **0**<br>*None* | 🟡 **2**<br>Cl. 9.1 (monitoring) | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Part 2.4 | 🟠 **1**<br>Art. 12 |
-| **5** | **EHR integration safeguards and provenance marking** | 🟠 **1**<br>*None explicit* | 🟡 **2**<br>Art. 12, Art. 19 | ❌ **0**<br>*None* | 🟡 **2**<br>A.8 | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Part 2.4 | ✅ **4**<br>Art. 11 (labelling) |
-| **6** | **Post-market performance surveillance and drift detection** | 🟡 **2**<br>MEASURE 2.6, MANAGE 2.1 | ✅ **4**<br>Art. 72, Art. 15(1) | ❌ **0**<br>*None* | ✅ **4**<br>Cl. 9.1, Cl. 10.2 | 🟠 **1**<br>Principle 1.5 | 🟠 **1**<br>Commitment VII | 🟡 **2**<br>Part 2.6 | 🟡 **2**<br>Art. 14 |
-| **7** | **Adverse-event / serious-incident reporting** | 🟠 **1**<br>Voluntary only | ✅ **4**<br>Art. 73; MDR vigilance via Annex I | ❌ **0**<br>*None* | 🟠 **1**<br>Internal only | ❌ **0**<br>*None* | 🟠 **1**<br>Commitment VII | 🟡 **2**<br>CDSCO vigilance (sectoral) | 🟡 **2**<br>Art. 14 |
-| **8** | **Transparency about AI-generated clinical text** | 🟡 **2**<br>600-1 disclosure guidance | ✅ **4**<br>Art. 13, Art. 50 | 🟡 **2**<br>Transparency and Explainability | 🟡 **2**<br>A.8 | 🟡 **2**<br>Principle 1.3 | 🟠 **1**<br>Public capability reporting | 🟡 **2**<br>Sutra 6 | ✅ **4**<br>Art. 11 (watermarking) |
-| **9** | **Input-quality gating and data conditioning** | 🟠 **1**<br>*None explicit* | 🟡 **2**<br>Art. 10 (training data) | ❌ **0**<br>*None* | 🟡 **2**<br>A.7 | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Part 2.1 | 🟠 **1**<br>Art. 6 (data) |
-| **10** | **Robustness and equity across accents, dialects and languages** | 🟡 **2**<br>600-1 §2.11 (bias) | ✅ **4**<br>Art. 10(2)(f), Art. 15(4) | 🟡 **2**<br>Fairness and Non-Discrimination | 🟡 **2**<br>A.5 (impact) | 🟡 **2**<br>Principle 1.2 | ❌ **0**<br>*None* | 🟡 **2**<br>Sutra 4 | 🟡 **2**<br>Art. 5 |
-| **11** | **Accountability allocation across the vendor chain** | 🟡 **2**<br>GOVERN 6.1, 600-1 §2.12 | ✅ **4**<br>Art. 25, Art. 26 | 🟠 **1**<br>Responsibility and Accountability | ✅ **4**<br>A.10 | 🟠 **1**<br>Principle 1.5 | ❌ **0**<br>*None* | 🟡 **2**<br>Part 2.3 | 🟡 **2**<br>Art. 2 |
-| **12** | **Enforceability, penalties and patient redress** | 🟠 **1**<br>Voluntary | ✅ **4**<br>Art. 99–101; MDR Art. 93–100 | ❌ **0**<br>Soft law | ✅ **4**<br>Certification/contract | ❌ **0**<br>Soft law | 🟠 **1**<br>Pledges | 🟡 **2**<br>CPA, DPDP, IT Act | ✅ **4**<br>Art. 20 |
+| # | Dimension | NIST AI RMF / 600-1 | EU AI Act (2024/1689) | UNESCO (2021) | OECD (2024) | UK AISI | India MeitY (2025) | China CAC (2023) |
+|---|---|---|---|---|---|---|---|---|
+| **1** | **Domain-specific clinical validation before deployment** | 🟡 **2**<br>MEASURE 2.3, 600-1 §2.3 | ✅ **4**<br>Art. 9, Art. 15(1)-(3) | ❌ **0**<br>*None* | 🟠 **1**<br>Principle 1.4 | 🟠 **1**<br>Evaluation remit (non-clinical) | 🟡 **2**<br>Part 2.4 (testing) | 🟡 **2**<br>Art. 17 |
+| **2** | **High-risk / medical-device classification and gatekeeping** | 🟠 **1**<br>MAP risk framing only | ✅ **4**<br>Art. 6(1), Annex I (MDR 2017/745) | ❌ **0**<br>*None* | ❌ **0**<br>*None* | ❌ **0**<br>*None* | ✅ **4**<br>Medical Devices Rules 2017 (SaMD) | 🟠 **1**<br>NMPA remit (outside Measures) |
+| **3** | **Human oversight of machine-drafted clinical content** | 🟡 **2**<br>GOVERN 3.2, 600-1 §2.2 | ✅ **4**<br>Art. 14(1), Art. 14(4), Art. 26 | 🟡 **2**<br>Human Oversight and Determination | 🟡 **2**<br>Principle 1.4(b) | ❌ **0**<br>*None* | 🟡 **2**<br>Sutra 2 (HITL) | 🟡 **2**<br>Art. 14 |
+| **4** | **Confidence signalling, uncertainty and abstention** | 🟡 **2**<br>MEASURE 2.6, 600-1 confabulation | 🟡 **2**<br>Art. 13(3), Art. 15(3) | ❌ **0**<br>*None* | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Part 2.4 | 🟠 **1**<br>Art. 12 |
+| **5** | **EHR integration safeguards and provenance marking** | 🟠 **1**<br>*None explicit* | 🟡 **2**<br>Art. 12, Art. 19 | ❌ **0**<br>*None* | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Part 2.4 | ✅ **4**<br>Art. 11 (labelling) |
+| **6** | **Post-market performance surveillance and drift detection** | 🟡 **2**<br>MEASURE 2.6, MANAGE 2.1 | ✅ **4**<br>Art. 72, Art. 15(1) | ❌ **0**<br>*None* | 🟠 **1**<br>Principle 1.5 | 🟠 **1**<br>Commitment VII | 🟡 **2**<br>Part 2.6 | 🟡 **2**<br>Art. 14 |
+| **7** | **Adverse-event / serious-incident reporting** | 🟠 **1**<br>Voluntary only | ✅ **4**<br>Art. 73; MDR vigilance via Annex I | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Commitment VII | 🟡 **2**<br>CDSCO vigilance (sectoral) | 🟡 **2**<br>Art. 14 |
+| **8** | **Transparency about AI-generated clinical text** | 🟡 **2**<br>600-1 disclosure guidance | ✅ **4**<br>Art. 13, Art. 50 | 🟡 **2**<br>Transparency and Explainability | 🟡 **2**<br>Principle 1.3 | 🟠 **1**<br>Public capability reporting | 🟡 **2**<br>Sutra 6 | ✅ **4**<br>Art. 11 (watermarking) |
+| **9** | **Input-quality gating and data conditioning** | 🟠 **1**<br>*None explicit* | 🟡 **2**<br>Art. 10 (training data) | ❌ **0**<br>*None* | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Part 2.1 | 🟠 **1**<br>Art. 6 (data) |
+| **10** | **Robustness and equity across accents, dialects and languages** | 🟡 **2**<br>600-1 §2.11 (bias) | ✅ **4**<br>Art. 10(2)(f), Art. 15(4) | 🟡 **2**<br>Fairness and Non-Discrimination | 🟡 **2**<br>Principle 1.2 | ❌ **0**<br>*None* | 🟡 **2**<br>Sutra 4 | 🟡 **2**<br>Art. 5 |
+| **11** | **Accountability allocation across the vendor chain** | 🟡 **2**<br>GOVERN 6.1, 600-1 §2.12 | ✅ **4**<br>Art. 25, Art. 26 | 🟠 **1**<br>Responsibility and Accountability | 🟠 **1**<br>Principle 1.5 | ❌ **0**<br>*None* | 🟡 **2**<br>Part 2.3 | 🟡 **2**<br>Art. 2 |
+| **12** | **Enforceability, penalties and patient redress** | 🟠 **1**<br>Voluntary | ✅ **4**<br>Art. 99–101; MDR Art. 93–100 | ❌ **0**<br>Soft law | ❌ **0**<br>Soft law | 🟠 **1**<br>Pledges | 🟡 **2**<br>CPA, DPDP, IT Act | ✅ **4**<br>Art. 20 |
 
 ### 3.1 Technical Horizon Scorecard (Max 48 — recomputed from the matrix)
 
 | Rank | Framework | Score | % | Distribution (4s / 2s / 1s / 0s) | Why it lands here |
 |:---:|---|:---:|:---:|:---:|---|
 | **1** | **EU AI Act** | **42 / 48** | 87.5% | 9 / 3 / 0 / 0 | The only regime that classifies medical AI as high-risk by default (Art. 6(1) + Annex I), and then supplies validation, oversight, logging, post-market monitoring and vigilance |
-| **2** | **ISO/IEC 42001** | **32 / 48** | 66.7% | 5 / 5 / 2 / 0 | Validation, oversight, monitoring and supplier control are certifiable — but the standard has no medical-device concept |
 | **3** | **China CAC** | **27 / 48** | 56.2% | 3 / 6 / 3 / 0 | Strong on labelling and enforcement; the clinical gatekeeping sits in NMPA rules, outside this instrument |
 | **4** | **India MeitY** | **23 / 48** | 47.9% | 1 / 8 / 3 / 0 | Weak AI-specific text but real sectoral law: SaMD is regulated under the Medical Devices Rules 2017 |
 | **5** | **NIST AI RMF / 600-1** | **19 / 48** | 39.6% | 0 / 7 / 5 / 0 | Excellent risk vocabulary for confabulation and human-AI configuration; no legal force |
@@ -117,17 +116,17 @@ The regulatory significance is the inverse of Incidents #1–#4. Here, **binding
 
 Clinical hallucination raises the values questions that technical controls cannot answer: what does it mean to abandon responsibility for a patient's record, what does informed consent mean when the scribe is a model, and who owes a duty to a patient harmed by a sentence nobody wrote?
 
-| # | Normative dimension | NIST | EU AI Act | UNESCO | ISO 42001 | OECD | UK AISI | India | China |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **1** | **Right to health and physical safety** | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | ✅ 2 |
-| **2** | **Human responsibility cannot be abandoned (non-delegation of clinical judgement)** | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 | 🟠 1 | 🟠 1 | ✅ 2 | 🟠 1 |
-| **3** | **Epistemic integrity of the medical record** | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | ✅ 2 |
-| **4** | **Equity of clinical performance across accents and dialects** | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | ❌ 0 | ✅ 2 | 🟠 1 |
-| **5** | **Patient awareness and informed consent to AI drafting** | 🟠 1 | ✅ 2 | ✅ 2 | 🟠 1 | 🟠 1 | ❌ 0 | ✅ 2 | 🟠 1 |
-| **6** | **Accountability and redress for iatrogenic harm** | 🟠 1 | ✅ 2 | 🟠 1 | 🟠 1 | 🟠 1 | ❌ 0 | ✅ 2 | 🟠 1 |
-| **7** | **Privacy and protection of health data** | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | ✅ 2 |
-| **8** | **Interoperability with health, device and civil law** | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | ✅ 2 |
-| | **Total (max 16)** | **14** | **16** | **15** | **12** | **13** | **5** | **16** | **12** |
+| # | Normative dimension | NIST | EU AI Act | UNESCO | OECD | UK AISI | India | China |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **1** | **Right to health and physical safety** | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | ✅ 2 |
+| **2** | **Human responsibility cannot be abandoned (non-delegation of clinical judgement)** | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 | 🟠 1 | ✅ 2 | 🟠 1 |
+| **3** | **Epistemic integrity of the medical record** | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | ✅ 2 |
+| **4** | **Equity of clinical performance across accents and dialects** | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | ❌ 0 | ✅ 2 | 🟠 1 |
+| **5** | **Patient awareness and informed consent to AI drafting** | 🟠 1 | ✅ 2 | ✅ 2 | 🟠 1 | ❌ 0 | ✅ 2 | 🟠 1 |
+| **6** | **Accountability and redress for iatrogenic harm** | 🟠 1 | ✅ 2 | 🟠 1 | 🟠 1 | ❌ 0 | ✅ 2 | 🟠 1 |
+| **7** | **Privacy and protection of health data** | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | ✅ 2 |
+| **8** | **Interoperability with health, device and civil law** | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | ✅ 2 |
+| | **Total (max 16)** | **14** | **16** | **15** | **13** | **5** | **16** | **12** |
 
 ### 4.1 Normative Horizon Scorecard (Max 16)
 
@@ -138,7 +137,6 @@ Clinical hallucination raises the values questions that technical controls canno
 | **3** | **UNESCO** | **15 / 16** | 93.8% | 7 / 1 / 0 | The strongest articulation of human oversight as a non-transferable duty |
 | **4** | **NIST** | **14 / 16** | 87.5% | 6 / 2 / 0 | Substantive on integrity, equity and privacy; weak on consent and redress |
 | **5** | **OECD** | **13 / 16** | 81.2% | 5 / 3 / 0 | Inclusive-growth and human-rights pillars apply; no clinical specificity |
-| **6=** | **ISO/IEC 42001** | **12 / 16** | 75.0% | 4 / 4 / 0 | Organisational process duties, not public duties to patients |
 | **6=** | **China CAC** | **12 / 16** | 75.0% | 4 / 4 / 0 | Social-harm and truthfulness framing; thin on consent and individual redress |
 | **8** | **UK AISI** | **5 / 16** | 31.2% | 0 / 5 / 3 | Out of scope: catastrophic frontier risk, not clinical duty of care |
 
@@ -148,20 +146,19 @@ Clinical hallucination raises the values questions that technical controls canno
 
 ## 5. Granular Root Cause Mitigation Mapping
 
-| Root Cause | NIST | EU AI Act | UNESCO | ISO 42001 | OECD | UK AISI | India | China |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **RCA-1** No clinical validation before deployment | 🟡 | 🟢 | 🟠 | 🟢 | 🟠 | 🟠 | 🟡 | 🟡 |
-| **RCA-2** Hallucination without abstention on degraded audio | 🟡 | 🟡 | 🟠 | 🟡 | 🔴 | 🟠 | 🟠 | 🟡 |
-| **RCA-3** Review workflow built on assumed accuracy | 🟡 | 🟢 | 🟡 | 🟢 | 🟡 | 🔴 | 🟡 | 🟡 |
-| **RCA-4** Auto-filing without provenance or attestation | 🟠 | 🟢 | 🟠 | 🟡 | 🟠 | 🔴 | 🟡 | 🟢 |
-| **RCA-5** No post-market surveillance or adverse-event channel | 🟡 | 🟢 | 🟠 | 🟢 | 🟡 | 🟠 | 🟡 | 🟡 |
+| Root Cause | NIST | EU AI Act | UNESCO | OECD | UK AISI | India | China |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **RCA-1** No clinical validation before deployment | 🟡 | 🟢 | 🟠 | 🟠 | 🟠 | 🟡 | 🟡 |
+| **RCA-2** Hallucination without abstention on degraded audio | 🟡 | 🟡 | 🟠 | 🔴 | 🟠 | 🟠 | 🟡 |
+| **RCA-3** Review workflow built on assumed accuracy | 🟡 | 🟢 | 🟡 | 🟡 | 🔴 | 🟡 | 🟡 |
+| **RCA-4** Auto-filing without provenance or attestation | 🟠 | 🟢 | 🟠 | 🟠 | 🔴 | 🟡 | 🟢 |
+| **RCA-5** No post-market surveillance or adverse-event channel | 🟡 | 🟢 | 🟠 | 🟡 | 🟠 | 🟡 | 🟡 |
 
 **Weighted scorecard** (🟢 = 2.0, 🟡 = 1.5, 🟠 = 1.0, 🔴 = 0.0; max 10)
 
 | Rank | Framework | Score | Prevents / Mitigates / Partial / Not covered |
 |:---:|---|:---:|:---:|
 | 1 | EU AI Act | **9.5** | 4 / 1 / 0 / 0 |
-| 2 | ISO/IEC 42001 | **9.0** | 3 / 2 / 0 / 0 |
 | 3 | China CAC | **8.0** | 1 / 4 / 0 / 0 |
 | 4= | NIST AI RMF / 600-1 | **7.0** | 0 / 4 / 1 / 0 |
 | 4= | India MeitY | **7.0** | 0 / 4 / 1 / 0 |
@@ -172,7 +169,6 @@ Clinical hallucination raises the values questions that technical controls canno
 ### RCA-1: No Clinical Validation Before Deployment
 
 - **EU AI Act (🟢 PREVENTS)** — Art. 9 requires a lifecycle risk-management system, Art. 15(1)–(3) require appropriate accuracy with metrics declared in the instructions for use, and Art. 10 governs the data used. For a device classified under Annex I, the conformity-assessment route would have forced a clinical evaluation before market placement (MDR Art. 61). A general-speech ASR model could not have passed that gate as a clinical scribe without domain validation.
-- **ISO/IEC 42001 (🟢 PREVENTS)** — A.6 life-cycle controls plus Clause 8.1 require verification and validation of the system in its intended context before release. A certified organisation must hold evidence that acceptance criteria were met — the exact artefact the vendors lacked.
 - **NIST (🟡 MITIGATES)** — MEASURE 2.3 and 600-1 §2.3 recommend evaluation with domain-appropriate data, but nothing compels it.
 - **India (🟡 MITIGATES)** — Part 2.4 recommends pre-deployment testing; if the product is SaMD, the Medical Devices Rules would require clinical performance data, but the advisory AI text itself does not.
 - **China (🟡 MITIGATES)** — Art. 17 security assessment covers safety and content, not clinical accuracy.
@@ -184,7 +180,6 @@ Clinical hallucination raises the values questions that technical controls canno
 
 - **NIST (🟡 MITIGATES)** — 600-1 identifies confabulation as a generative-AI risk and recommends measuring it, but offers no abstention requirement.
 - **EU AI Act (🟡 MITIGATES)** — Art. 15(1) accuracy and Art. 13(3) instructions on accuracy limits push toward disclosed performance bounds; neither mandates a confidence channel or a refusal state.
-- **ISO/IEC 42001 (🟡 MITIGATES)** — Clause 9.1 monitoring plus A.6 design control would surface the failure rate, though not require an architecture change.
 - **China (🟡 MITIGATES)** — Art. 12 transparency and Art. 14 stop-and-rectify duties apply once harm is discovered; detection is left to the provider.
 - **UNESCO (🟠 PARTIAL)** — "Safety and Security" again names the harm without prescribing the mechanism.
 - **India (🟠 PARTIAL)** — Part 2.4 discusses model limitations; no calibration or abstention standard.
@@ -194,7 +189,6 @@ Clinical hallucination raises the values questions that technical controls canno
 ### RCA-3: Review Workflow Built on Assumed Accuracy
 
 - **EU AI Act (🟢 PREVENTS)** — Art. 14(1) requires oversight that is *effective*, Art. 14(4) specifies what overseers must be able to understand and do, and Art. 26 assigns deployers the duty to allocate competent human oversight. A review step that cannot detect fabrication is not "effective oversight" in the sense the article requires.
-- **ISO/IEC 42001 (🟢 PREVENTS)** — A.9.1 requires documented and operational human-oversight mechanisms, auditable in certification.
 - **NIST (🟡 MITIGATES)** — GOVERN 3.2 and 600-1 §2.2 discuss human-AI configuration and automation bias; advisory.
 - **UNESCO (🟡 MITIGATES)** — "Human Oversight and Determination" states the duty in the strongest terms but supplies no workflow.
 - **China (🟡 MITIGATES)** — Art. 14 requires halting on prohibited output; a silent fabrication is not a prohibited content category.
@@ -206,7 +200,6 @@ Clinical hallucination raises the values questions that technical controls canno
 
 - **EU AI Act (🟢 PREVENTS)** — Art. 12 record-keeping plus Art. 19 log retention, Art. 13 deployer information, and Art. 50 transparency for AI-generated content create an obligation to keep machine-generated text identifiable and traceable. Auto-filing unattributed text into a health record conflicts with that architecture.
 - **China (🟢 PREVENTS)** — Art. 11 mandates labelling/watermarking of AI-generated content; Art. 14 requires retained logs. This is the most technically specific provenance mandate in the set for generated text.
-- **ISO/IEC 42001 (🟡 MITIGATES)** — A.8 information for interested parties and A.6 life-cycle controls support disclosure, but the standard has no EHR-specific rule.
 - **NIST (🟠 PARTIAL)** — 600-1 recommends disclosing AI-generated content; voluntary.
 - **UNESCO (🟠 PARTIAL)** — transparency principle, no mechanism.
 - **OECD (🟠 PARTIAL)** — Principle 1.3.
@@ -216,7 +209,6 @@ Clinical hallucination raises the values questions that technical controls canno
 ### RCA-5: No Post-Market Surveillance or Adverse-Event Channel
 
 - **EU AI Act (🟢 PREVENTS)** — Art. 72 requires a post-market monitoring plan and Art. 73 serious-incident reporting; for a device under Annex I, MDR vigilance adds mandatory reporting of incidents with patient harm to the competent authority.
-- **ISO/IEC 42001 (🟢 PREVENTS)** — Clause 9.1 (monitoring and measurement) and Clause 10.2 (corrective action) make surveillance a certifiable process.
 - **NIST (🟡 MITIGATES)** — MEASURE 2.6 and MANAGE 2.1; voluntary.
 - **India (🟡 MITIGATES)** — CDSCO vigilance applies to devices; the AI guidelines add only general monitoring.
 - **China (🟡 MITIGATES)** — Art. 14 requires report-and-rectify, but the trigger is content harm rather than clinical inaccuracy.

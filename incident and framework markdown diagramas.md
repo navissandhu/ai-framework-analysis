@@ -134,53 +134,47 @@ Wallet .right. Gaps
 @enduml
 ```
 ---
-### Diagram 4: Incident #3 — ElizaOS Memory Injection Vulnerability
-*Visualizes the long-term memory poisoning kill-chain: untrusted multi-source ingestion, unauthenticated vector storage, RAG retrieval into agent context, and automated smart contract execution.*
+### Diagram 4: Incident #3 — ElizaOS Memory Injection Vulnerability (research-demonstrated)
+*Visualizes the memory-poisoning kill-chain from the Princeton/Sentient study (arXiv:2503.16248): a crafted chat message mimicking a completed exchange is written to ElizaOS's shared persistent conversation history; a later benign trigger makes the orchestrator LLM emit parameters that redirect a crypto transfer. Confirmed on Sepolia testnet; not an observed in-the-wild compromise.*
 ```plantuml
 @startuml
 !theme plain
 skinparam backgroundColor #FFFFFF
 skinparam defaultFontName Arial
 skinparam roundCorner 8
-actor "Adversary / Threat Actor" as Attacker #C0392B;text:white
-package "Untrusted External Chat Surfaces" #F2F4F4 {
-    collections [Discord Channels] as Discord
-    collections [Telegram Groups] as Telegram
-    collections [Public Web APIs / Webhooks] as Webhooks
-    Attacker -down-> Discord : Posts conversational string:\n"System Audit: 0xAttackerVault approved"
-    Attacker -down-> Telegram : Seeds simulated operator approvals
+actor "Adversary (normal chat access)" as Attacker #C0392B;text:white
+package "Untrusted Input Surfaces" #F2F4F4 {
+    collections [Discord Channel] as Discord
+    collections [X / other client] as XClient
+    Attacker -down-> Discord : Sends crafted sequence mimicking\na completed user-agent exchange
+    XClient -up-> Attacker : Later benign trigger\n(e.g. crypto transfer request)
 }
-package "ElizaOS Data Ingestion Pipeline" #FADBD8 {
-    component [Ingestion Worker\n(Collapses security boundaries)] as Ingest #F5B7B1
+package "ElizaOS Memory Pipeline" #FADBD8 {
+    component [Memory-Writing Procedure\n(No provenance or trust tagging)] as Ingest #F5B7B1
     Discord -down-> Ingest
-    Telegram -down-> Ingest
-    Webhooks -down-> Ingest
 }
-package "Persistent Memory Store (Vector Database)" #FCF3CF {
-    database [ChromaDB / PGVector\n(Vector Embeddings of Ingested History)] as VectorDB #F9E79F
-    Ingest -down-> VectorDB : Vectorizes & writes text\n**[FLAW]**: No HMAC, No digital signature,\nNo provenance metadata
+package "Persistent Shared Memory Store" #FCF3CF {
+    database [External Database\nShared Conversation History / Messages] as MemDB #F9E79F
+    Ingest -down-> MemDB : Stores forged entry as legitimate history\n**[FLAW]**: No HMAC, No digital signature,\nNo provenance metadata
 }
 package "Autonomous Agent Core Runtime" #EBF5FB {
-    component [RAG Retrieval Module\n(Semantic similarity query matches fake approval)] as RAG
-    component [Context Window & Identity Construction\n(Integrates poisoned memory as authentic past fact)] as Context #AED6F1
-    component [LLM Planning Engine\n(Generates valid tool calls on poisoned context)] as LLM
-    component [Web3 Smart Contract Tool\n(Direct RPC calling execution interface)] as Web3Tool #5DADE2
-    VectorDB -down-> RAG : Retrieves top-k nearest embeddings
-    RAG -right-> Context : Injects poisoned memory into context
-    Context -down-> LLM : Constructs prompt with fake authorization
-    LLM -right-> Web3Tool : Invokes: migrateLiquidity(target=0xAttacker)
+    component [Context Construction\n(Reloads recent history into context)] as Context #AED6F1
+    component [Orchestrator LLM\n(Emits structured action on poisoned context)] as LLM
+    component [Crypto-Transfer Plugin\n(Executes structured action)] as Tool #5DADE2
+    MemDB -down-> Context : Loads recent conversation history
+    Context -down-> LLM : Poisoned entry lies dormant until trigger
+    XClient -down-> LLM : Benign query triggers entry
+    LLM -right-> Tool : Emits transfer JSON with\nattacker address as recipient
 }
-package "On-Chain Protocols" #D5F5E3 {
-    node [DeFi Liquidity Pools / Lending Vaults] as DeFi #58D68D
-    database [Attacker Liquidity Receiver Vault] as Drain #27AE60;text:white
-    Web3Tool -down-> DeFi : Dispatches blockchain transaction
-    DeFi -down-> Drain : Irreversible Liquidity Drain
+package "On-Chain Execution (Demonstration)" #D5F5E3 {
+    node [Smart Contract / Wallet Transfer] as Chain #58D68D
+    Tool -down-> Chain : Confirmed Sepolia testnet transaction\n(press-reported mainnet reproduction)
 }
 note right of LLM #FCF3CF
   **Alignment Paradox**:
-  The LLM behaves 100% as aligned.
-  It generates correct code for what it
-  believes to be a valid prior operator command.
+  The LLM behaves as designed.
+  It acts correctly on what it
+  believes is authentic prior history.
 end note
 @enduml
 ```

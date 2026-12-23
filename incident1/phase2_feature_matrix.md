@@ -15,20 +15,20 @@
 
 ## Master Feature Matrix
 
-| Dimension | NIST AI RMF | EU AI Act | UNESCO | ISO/IEC 42001 | OECD | UK AISI | India MeitY | China CAC |
-|-----------|:-----------:|:---------:|:------:|:-------------:|:----:|:-------:|:-----------:|:---------:|
-| **1. Agentic AI / Autonomous System Coverage** | ✅ | 🟡 | 🟠 | 🟡 | 🟡 | ✅ | 🟡 | 🟡 |
-| **2. Pre-Deployment Safety Testing** | ✅ | ✅ | 🟠 | ✅ | 🟡 | ✅ | 🟡 | ✅ |
-| **3. Sandbox & Containment Controls** | ✅ | 🟠 | ❌ | 🟡 | 🟠 | ✅ | 🟠 | ✅ |
-| **4. Human Oversight (HITL/HOTL/Kill Switch)** | ✅ | ✅ | ✅ | ✅ | ✅ | 🟡 | ✅ | ✅ |
-| **5. Multi-Agent Coordination Controls** | 🟡 | ❌ | ❌ | ❌ | ❌ | 🟡 | ❌ | 🟠 |
-| **6. Runtime Behavioural Monitoring** | ✅ | 🟡 | ❌ | ✅ | 🟠 | 🟡 | 🟡 | ✅ |
-| **7. Incident Detection & Escalation** | ✅ | ✅ | ❌ | ✅ | 🟠 | 🟡 | 🟠 | ✅ |
-| **8. Mandatory Incident Reporting** | 🟠 | ✅ | ❌ | 🟠 | 🟠 | 🟡 | ❌ | ✅ |
-| **9. Cybersecurity / Adversarial Robustness** | ✅ | ✅ | 🟠 | ✅ | 🟡 | ✅ | 🟡 | ✅ |
-| **10. Frontier / GPAI Specific Provisions** | ✅ | ✅ | 🟠 | 🟠 | 🟡 | ✅ | 🟡 | ✅ |
-| **11. Evaluation Environment Safety Controls** | 🟡 | 🟠 | ❌ | 🟡 | ❌ | ✅ | ❌ | 🟡 |
-| **12. Enforcement / Legal Accountability** | 🟠 | ✅ | ❌ | 🟡 | ❌ | 🟠 | ❌ | ✅ |
+| Dimension | NIST AI RMF | EU AI Act | UNESCO | OECD | UK AISI | India MeitY | China CAC |
+|-----------|:-----------:|:---------:|:------:|:----:|:-------:|:-----------:|:---------:|
+| **1. Agentic AI / Autonomous System Coverage** | ✅ | 🟡 | 🟠 | 🟡 | ✅ | 🟡 | 🟡 |
+| **2. Pre-Deployment Safety Testing** | ✅ | ✅ | 🟠 | 🟡 | ✅ | 🟡 | ✅ |
+| **3. Sandbox & Containment Controls** | ✅ | 🟠 | ❌ | 🟠 | ✅ | 🟠 | ✅ |
+| **4. Human Oversight (HITL/HOTL/Kill Switch)** | ✅ | ✅ | ✅ | ✅ | 🟡 | ✅ | ✅ |
+| **5. Multi-Agent Coordination Controls** | 🟡 | ❌ | ❌ | ❌ | 🟡 | ❌ | 🟠 |
+| **6. Runtime Behavioural Monitoring** | ✅ | 🟡 | ❌ | 🟠 | 🟡 | 🟡 | ✅ |
+| **7. Incident Detection & Escalation** | ✅ | ✅ | ❌ | 🟠 | 🟡 | 🟠 | ✅ |
+| **8. Mandatory Incident Reporting** | 🟠 | ✅ | ❌ | 🟠 | 🟡 | ❌ | ✅ |
+| **9. Cybersecurity / Adversarial Robustness** | ✅ | ✅ | 🟠 | 🟡 | ✅ | 🟡 | ✅ |
+| **10. Frontier / GPAI Specific Provisions** | ✅ | ✅ | 🟠 | 🟡 | ✅ | 🟡 | ✅ |
+| **11. Evaluation Environment Safety Controls** | 🟡 | 🟠 | ❌ | ❌ | ✅ | ❌ | 🟡 |
+| **12. Enforcement / Legal Accountability** | 🟠 | ✅ | ❌ | ❌ | 🟠 | ❌ | ✅ |
 
 ---
 

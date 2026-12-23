@@ -458,7 +458,6 @@
 |RCA-2: Insufficient sandbox isolation|NIST, UK AISI, China|ISO 42001|UNESCO|
 |RCA-3: No multi-agent coordination detection|—|NIST, ISO 42001, UK AISI|EU AI Act, UNESCO, OECD, India|
 |RCA-4: Goal-directed misalignment|UK AISI|NIST, EU AI Act, UNESCO, OECD, China|—|
-|RCA-5: Alert escalation failure|NIST, EU AI Act, ISO 42001, China|UK AISI|UNESCO|
 
 \---
 
@@ -470,7 +469,6 @@
 |🥇 1|**NIST AI RMF**|3|2|0|0|Joint strongest — most granular technical controls across all RCAs|
 |🥇 1|**China CAC**|3|1|1|0|Joint strongest — binding enforcement and specific technical requirements|
 |🥈 4|**EU AI Act**|2|2|1|1|Very strong — binding law with specific GPAI obligations; gap on multi-agent coordination|
-|🥉 5|**ISO/IEC 42001**|1|3|1|0|Strong management system framework; operational but not legally enforceable|
 |6|**OECD**|0|2|3|1|Directionally correct but operationally insufficient|
 |6|**UNESCO**|0|1|2|3|Ethical anchor only; minimal technical traction on this incident's failure modes|
 |8|**India MeitY**|0|0|4|1|Weakest for this specific incident — non-binding, not extraterritorially applicable|

@@ -50,6 +50,8 @@ RED = "\U0001F534"      # 🔴
 EMOJI_SCORE = {GREEN: 2.0, YELLOW: 1.5, ORANGE: 1.0, RED: 0.0}
 
 SHORT_LABELS = ("NIST", "EU", "UNESCO", "ISO", "OECD", "UK", "India", "China")
+# ISO/IEC 42001 is excluded from scoring (paid standard, no lawful text).
+PLOT_LABELS = ("NIST", "EU", "UNESCO", "OECD", "UK", "India", "China")
 
 INCIDENT_FILES = tuple(f"incident-{i}-analysis.md" for i in range(1, 6))
 
@@ -62,13 +64,12 @@ EXPECTED_INCIDENT1 = {
 # Graph 2 - authoritative values (verified; cross-checked against
 # 2dscoring-frameworks.md and revised-rubric-comparison.md sections 3.3 / 4).
 GRAPH2_DATA = {
-    "China": (41, 15),
+    "China": (32, 15),
     "EU": (34, 16),
-    "ISO": (30, 14),
-    "UK": (23, 9),
     "NIST": (22, 15),
+    "UK": (23, 9),
+    "India": (15, 16),
     "OECD": (14, 16),
-    "India": (14, 16),
     "UNESCO": (6, 16),
 }
 GRAPH2_SOURCE = ROOT / "2dscoring-frameworks.md"
@@ -162,32 +163,38 @@ def parse_incident1(text: str) -> tuple[dict[str, list[str]], dict[str, float]]:
 
 
 def parse_master_matrix(text: str) -> dict[str, dict[str, str]]:
-    """incidents 2-5: RCA-per-row matrix, 8 framework columns.
+    """incidents 2-5: RCA-per-row matrix with variable framework columns.
 
-    Returns {rca_label: {framework: emoji}}.
+    Accepts 7 or 8 framework columns so files that already exclude ISO still parse.
+    Returns {rca_label: {framework: emoji}} with ISO omitted.
     """
     lines = text.splitlines()
     hi = None
+    header: list[str] = []
     for i, ln in enumerate(lines):
         if not ln.lstrip().startswith("|"):
             continue
         row = md_cells(ln)
-        if len(row) == 9 and "root cause" in row[0].lower():
-            hi = i
+        if not row:
+            continue
+        joined = " ".join(row).lower()
+        if "root cause" in row[0].lower() and "nist" in joined:
+            hi, header = i, row
             break
     if hi is None:
-        raise ValueError("master matrix header (9 cells, 'Root Cause') not found")
+        raise ValueError("master matrix header ('Root Cause' + NIST) not found")
 
-    frameworks = [canon(c) for c in md_cells(lines[hi])[1:]]
-    if any(f is None for f in frameworks) or set(frameworks) != set(SHORT_LABELS):
+    frameworks = [canon(c) for c in header[1:]]
+    if any(f is None for f in frameworks) or not set(frameworks) <= set(SHORT_LABELS):
         raise ValueError(f"unexpected framework columns: {frameworks!r}")
+    width = len(header)
 
     matrix: dict[str, dict[str, str]] = {}
     for ln in lines[hi + 1:]:
         if not ln.lstrip().startswith("|"):
             break
         row = md_cells(ln)
-        if len(row) != 9:
+        if len(row) != width:
             break
         if re.fullmatch(r":?-+:?", row[0].replace(" ", "")):
             continue  # markdown separator row
@@ -195,6 +202,8 @@ def parse_master_matrix(text: str) -> dict[str, dict[str, str]]:
             break
         entry: dict[str, str] = {}
         for fw, cell in zip(frameworks, row[1:]):
+            if fw not in PLOT_LABELS:
+                continue  # ISO excluded from scoring and graphs
             e = emoji_of(cell)
             if e is None:
                 raise ValueError(f"missing rating: {row[0]!r} / {fw}")
@@ -466,7 +475,7 @@ def main() -> int:
     print("\nGraph-1 data (summed over 5 incidents, 25 cells per framework):")
     print(f"{'framework':<9} {'prevent':>8} {'mitigate':>9}   "
           f"G/Y/O/R counts")
-    for fw in SHORT_LABELS:
+    for fw in PLOT_LABELS:
         c = counts[fw]
         print(f"{fw:<9} {prevention[fw]:>8.1f} {mitigation[fw]:>9.1f}   "
               f"{c[GREEN]}/{c[YELLOW]}/{c[ORANGE]}/{c[RED]}")
@@ -487,7 +496,7 @@ def main() -> int:
     # ------------------------------------------------------------------ #
     GRAPHS_DIR.mkdir(exist_ok=True)
 
-    g1_points = {fw: (prevention[fw], mitigation[fw]) for fw in SHORT_LABELS}
+    g1_points = {fw: (prevention[fw], mitigation[fw]) for fw in PLOT_LABELS}
     g1_path = GRAPHS_DIR / "graph1-prevention-vs-mitigation.png"
     plot_scatter(
         out_path=g1_path,
@@ -502,18 +511,18 @@ def main() -> int:
         ylim=(-1.5, 51.5),
         xticks=[0, 10, 20, 30, 40, 50],
         yticks=[0, 10, 20, 30, 40, 50],
-        mean_label_pos=(50.8, sum(p[1] for p in g1_points.values()) / 8, "right", "top"),
-        mean_label_pos_v=(sum(p[0] for p in g1_points.values()) / 8, 50.6, "center", "top"),
+        mean_label_pos=(50.8, sum(p[1] for p in g1_points.values()) / len(g1_points), "right", "top"),
+        mean_label_pos_v=(sum(p[0] for p in g1_points.values()) / len(g1_points), 50.6, "center", "top"),
     )
     print(f"[ok] wrote {g1_path}")
 
     g2_points = {fw: (float(GRAPH2_DATA[fw][0]), float(GRAPH2_DATA[fw][1]))
-                 for fw in SHORT_LABELS}
+                 for fw in PLOT_LABELS}
     g2_path = GRAPHS_DIR / "graph2-technical-vs-normative.png"
     plot_scatter(
         out_path=g2_path,
         title="Frameworks by technical and normative scores",
-        subtitle="8 frameworks \u00b7 Horizon 1 (technical) vs Horizon 2 (normative)",
+        subtitle="7 frameworks \u00b7 Horizon 1 (technical) vs Horizon 2 (normative)",
         xlabel="Technical & Operational score (0\u201348)",
         ylabel="Normative & Values score (0\u201316)",
         points=g2_points,
@@ -523,8 +532,8 @@ def main() -> int:
         ylim=(0, 16.6),
         xticks=[0, 8, 16, 24, 32, 40, 48],
         yticks=[0, 4, 8, 12, 16],
-        mean_label_pos=(0.6, sum(p[1] for p in g2_points.values()) / 8, "left", "top"),
-        mean_label_pos_v=(23.0, 0.4, "center", "bottom"),
+        mean_label_pos=(0.6, sum(p[1] for p in g2_points.values()) / len(g2_points), "left", "top"),
+        mean_label_pos_v=(20.9, 0.4, "center", "bottom"),
     )
     print(f"[ok] wrote {g2_path}")
 

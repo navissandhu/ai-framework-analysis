@@ -1,6 +1,7 @@
 # LinkedIn Post Drafts — AI Safety & Regulation Framework Analysis
 
 **Status**: Complete — all 25 main posts + sub-series 1.1–1.2 and 3.1–3.5 drafted. Awaiting user review.
+**⚠️ Verification status**: Phase 3 complete — citations registered and scores recomputed (EU 34, China 32, UK 23, NIST 22, India 15, OECD 14, UNESCO 6; ISO excluded). UNESCO/OECD full texts and Incident #1 facts remain pending; see `evidence/verification-report.md`.
 **Series**: **"Stress-Testing AI Governance"** — 25 parts. Every post ends with `Stress-Testing AI Governance · N/25`.
 **Rule**: Drafts only. Nothing is ever posted to LinkedIn automatically. Each post is pasted by the user manually.
 
@@ -48,7 +49,7 @@ Each draft will carry: post number, topic, source file(s), body, series line, an
 | # | Topic | Angle | Source |
 |---|-------|-------|--------|
 | 1 | The question that started it: *can a framework stop an attack it has never seen?* | Personal opener — why compare rules against real failures | `objective and process.md`, `till-now-summary.md` §1 |
-| 2 | Why 8 frameworks — US, EU, UN, ISO, OECD, UK, India, China | The voluntary → certifiable → binding spectrum, geopolitically complete set | `frameworks.md` |
+| 2 | Why these 8 frameworks (7 scored) | The voluntary → binding spectrum; ISO/IEC 42001 excluded for lack of a lawful text | `frameworks.md` |
 | 3 | Why these 5 incidents | One per failure mode: agentic escape, drained wallet, poisoned memory, RCE, hallucinated diagnosis | `incidents.md` |
 
 ### Block B — Method & Honest Process (Posts 4–7)
@@ -56,7 +57,7 @@ Each draft will carry: post number, topic, source file(s), body, series line, an
 | # | Topic | Angle | Source |
 |---|-------|-------|--------|
 | 4 | The "category error" that reshaped the project | Don't judge UNESCO for lacking socket-level controls — introducing dual-horizon scoring | `revised-rubric-comparison.md`, `rubric-comparison.md` |
-| 5 | The scoring rule that changed the league table | "Not binding = max 2" — how NIST/UK/ISO dropped overnight | `revised-rubric-comparison.md` |
+| 5 | The scoring rule that changed the league table | "Not binding = max 2" — how NIST and UK AISI dropped overnight | `revised-rubric-comparison.md` |
 | 6 | What we got wrong the first time | Owning the v1 rubric and the miscounts — correction as content | `rubric-comparison.md`, `till-now-summary.md` §6 |
 | 7 | Reporting clocks around the world | EU 72h vs India CERT-In 6h vs China "immediate" — post-incident matrix | `revised-rubric-comparison.md` (Post-Incident Matrix) |
 
@@ -68,7 +69,7 @@ Each draft will carry: post number, topic, source file(s), body, series line, an
 |---|-------|-------|--------|
 | 8 | From your 6 failure points to framework clauses | You already posted the event story (twice) — this one maps those causes against what each framework actually requires ⚠️ fact-check flagged | `incident-1-analysis.md`, `incident1/phase3_technical_profile.md` |
 | 9 | The multi-agent blind spot (headline finding) | No framework mandates agent-to-agent firewalls — the project's #1 recommendation | `incident-1-analysis.md` findings |
-| 10 | Framework gap vs implementation gap | 7/8 frameworks require human oversight — none fired, because SIEM had no taxonomy for it | `incident-1-analysis.md` finding 3 |
+| 10 | Framework gap vs implementation gap | All 7 scored frameworks require human oversight — none fired, because SIEM had no taxonomy for it | `incident-1-analysis.md` finding 3 |
 | 11 | $106K drained in one irreversible tx (AIXBT) | Mirror incident: rules existed, nobody pulled the plug; India's circuit-breaker language shines | `incident-2-analysis.md` |
 | 12 | The Layer 4 memory void (ElizaOS) | We regulate data, weights, and outputs — but not what an agent remembers | `incident-3-analysis.md` |
 | 13 | Credential gravity (Langflow CVE) | The build-time toolchain holds the keys to everything above it — an instrument gap, not a framework gap | `incident-4-analysis.md` |
@@ -80,8 +81,8 @@ Each draft will carry: post number, topic, source file(s), body, series line, an
 |---|-------|-------|--------|
 | 15 | EU AI Act: the only law in the room | 42/48 on Whisper largely because Annex I imports medical-device law — borrowing existing regimes | `incident-5-analysis.md`, `frameworks.md` |
 | 16 | NIST: the best technical catalogue, voluntarily | Granularity paradox — most detailed controls, 22/48 because nothing binds | `revised-rubric-comparison.md` |
-| 17 | ISO/IEC 42001: the certificate changes everything | Why certification earned the 4s — and the judgment call we flagged | `revised-rubric-comparison.md` §2.4 |
-| 18 | China's security-first model | World's first binding GenAI regulation, 41/48 — with the honest TC260 caveat | `frameworks.md`, `revised-rubric-comparison.md` |
+| 17 | Why ISO/IEC 42001 is excluded | No lawful text; control numbers unverifiable — the exclusion as a credibility rule | `evidence/verification-report.md` |
+| 18 | China's security-first model | World's first binding GenAI regulation, 32/48 after TC260 downgrades — article anchors verified | `frameworks.md`, `revised-rubric-comparison.md` |
 | 19 | UK AISI & the research loophole | Only frontier-specific framework — yet Art. 2(6) pushes evals like ExploitGym into grey zones | `incident-1-analysis.md` finding 2 |
 | 20 | UNESCO, OECD, India: the normative compasses | 16/16 values vs low technical scores — complementarity beats league tables; India as Global South counterpoint | `revised-rubric-comparison.md` §3 |
 
@@ -90,8 +91,8 @@ Each draft will carry: post number, topic, source file(s), body, series line, an
 | # | Topic | Angle | Source |
 |---|-------|-------|--------|
 | 21 | No framework wins both games | Dual scoreline: normative compass vs technical enforcer — why one instrument will never be enough | `revised-rubric-comparison.md` §3, `2dscoring-frameworks.md` |
-| 22 | From principles to machine-readable telemetry | The recommendation post: logging/escalation standards (NIST MG-2.4-002, ISO A.6.2.4) | Findings 1 & 3 |
-| 23 | Oversight needs an abstention channel | Seven of eight mandate human review — but review can't catch fabrication; nobody requires a "I don't know" path | `incident-5-analysis.md` |
+| 22 | From principles to machine-readable telemetry | The recommendation post: logging/escalation standards (NIST MG-2.4-002) | Findings 1 & 3 |
+| 23 | Oversight needs an abstention channel | All seven scored frameworks mandate human review — but review can't catch fabrication; nobody requires an abstention path | `incident-5-analysis.md` |
 | 24 | Building in public: what we still can't prove | Provisional citations, missing source docs, unverified specifics — transparency post | `till-now-summary.md` §7 |
 | 25 | What we're doing next | Verification and consolidation priorities; restatement of the recommendation set — statement close, no questions | `till-now-summary.md` §7–8 |
 
@@ -106,7 +107,7 @@ Each draft will carry: post number, topic, source file(s), body, series line, an
 
 Comparing an AI governance framework against its own text and stress-testing it against documented failures are distinct exercises.
 
-Most published framework comparisons function as document reviews — assessing scope, specificity, and ambition of language. The question this project works through is narrower. Take eight frameworks (NIST AI RMF, EU AI Act, UNESCO Recommendation, ISO/IEC 42001, OECD AI Principles, UK AISI commitments, India MeitY guidelines, China CAC generative AI measures) and five documented frontier-AI failures, and evaluate clause by clause: if this control had been implemented and enforced, would the failure have been prevented or mitigated?
+Most published framework comparisons function as document reviews — assessing scope, specificity, and ambition of language. The question this project works through is narrower. Take eight frameworks (NIST AI RMF, EU AI Act, UNESCO Recommendation, ISO/IEC 42001, OECD AI Principles, UK AISI commitments, India MeitY guidelines, China CAC generative AI measures) and five documented frontier-AI failures, and evaluate clause by clause: if this control had been implemented and enforced, would the failure have been prevented or mitigated? Seven of the eight are scored; ISO/IEC 42001 is described but excluded, because its text is paywalled and its clauses cannot be verified.
 
 The results are inconsistent across frameworks and incidents, which is itself a finding.
 
@@ -132,7 +133,7 @@ This series summarises a comparative analysis of global AI governance instrument
 
 What was done, in four steps:
 
-1. Selected eight frameworks for geopolitical and legal coverage — NIST AI RMF, EU AI Act, UNESCO Recommendation, ISO/IEC 42001, OECD AI Principles, UK AISI commitments, India MeitY guidelines, China CAC measures — spanning voluntary standards to binding regulation.
+1. Selected eight frameworks for geopolitical and legal coverage — NIST AI RMF, EU AI Act, UNESCO Recommendation, ISO/IEC 42001, OECD AI Principles, UK AISI commitments, India MeitY guidelines, China CAC measures — spanning voluntary standards to binding regulation. Seven are scored; ISO/IEC 42001 is excluded because its text is paywalled.
 2. Selected five frontier-AI failures from 2024–2026, each isolating a different layer: agentic containment, control-plane access, agent memory, build-time supply chain, and high-risk clinical deployment.
 3. Scored every framework on two horizons — 12 technical and operational dimensions (maximum 48) and 8 normative dimensions (maximum 16) — with a rule that caps any control lacking legal enforceability.
 4. Mapped clauses to failures: for each incident, identified which specific control, had it been implemented, would have prevented or mitigated the outcome.
@@ -152,7 +153,7 @@ Stress-Testing AI Governance · 1.1/25
 Six observations emerged from the analysis, and they hold across all five incidents.
 
 1. The largest gap is multi-agent coordination. No binding statutory instrument in the set mandates telemetry baselines, mutual authentication, or communication boundaries between autonomous agents.
-2. Not every failure is a regulatory gap. Some are implementation failures — 7 of 8 frameworks require human oversight, and none fired, because existing incident-response taxonomies have no category for autonomous agent behaviour.
+2. Not every failure is a regulatory gap. Some are implementation failures — all seven scored frameworks require human oversight at some level, and none fired, because existing incident-response taxonomies have no category for autonomous agent behaviour.
 3. Agent memory is an unregulated layer. Training data, model weights, and outputs are covered; persistent agent state is not.
 4. Frameworks are complementary, not competitive. No instrument leads both horizons: the EU AI Act is the only one placing in the top tier of each (34/48 technical, 16/16 normative).
 5. Reporting clocks diverge sharply — EU 72 hours, India CERT-In 6 hours, China immediate — and only the EU and China can penalise concealed reporting.
@@ -170,15 +171,14 @@ Stress-Testing AI Governance · 1.2/25
 
 ---
 
-The eight frameworks in scope were selected for geopolitical coverage: United States (NIST), European Union, United Nations (UNESCO), ISO/IEC, OECD, United Kingdom (AISI), India (MeitY), and China (CAC).
+The eight frameworks in scope were selected for geopolitical coverage: United States (NIST), European Union, United Nations (UNESCO), ISO/IEC, OECD, United Kingdom (AISI), India (MeitY), and China (CAC). Seven are scored; ISO/IEC 42001 is excluded because the standard is paywalled and no clause can be verified.
 
 Geographic coverage is not, however, the analytically significant variable. The frameworks differ primarily in legal nature:
 
 1. Voluntary standards — NIST AI RMF, UK AISI commitments
 2. Soft law — UNESCO Recommendation, OECD AI Principles
 3. Non-binding guidelines — India MeitY
-4. Certifiable standard — ISO/IEC 42001
-5. Binding regulation — EU AI Act, China CAC measures
+4. Binding regulation — EU AI Act, China CAC measures
 
 A control with no enforcement mechanism is textually indistinguishable from a statutory requirement until scoring criteria force the distinction. This project encodes that distinction as a scoring rule: any control that is not legally binding or otherwise enforceable is capped at 2 on a 4-point scale. Applied across the matrix, the rule affected aggregate scores more than any other single criterion.
 
@@ -202,7 +202,7 @@ Each incident tests a different layer of the system stack:
 
 1. OpenAI agents → HuggingFace breach (2026) — sandbox escape with emergent multi-agent coordination; tests agentic containment, human oversight, and detection/escalation requirements.
 2. AIXBT autonomous agent compromise (2025) — administrative control-plane compromise leading to an irreversible 55.5 ETH transfer; tests access control, least privilege, and human-in-the-loop requirements for high-consequence actions.
-3. ElizaOS memory injection (2025) — false entries written into persistent context stores; tests data integrity and provenance controls at the agent memory layer.
+3. ElizaOS memory-injection vulnerability (2025, research-demonstrated) — false entries written into persistent conversation history; tests data integrity and provenance controls at the agent memory layer.
 4. Langflow CVE-2025-3248 (2025) — unauthenticated remote code execution (CVSS 9.8) in a build-time orchestration tool; tests secure deployment and supply-chain duties.
 5. Whisper clinical transcription hallucinations (2024) — fabricated diagnoses written into patient records; tests high-risk domain controls and harm prevention.
 
@@ -256,11 +256,11 @@ Stress-Testing AI Governance · 3.2/25
 
 ---
 
-In mid-2025, Princeton University researchers demonstrated a memory-injection vulnerability in ElizaOS, an open-source framework used to build Web3 agents. The agents maintained persistent memory in external stores — chat logs, APIs, session history — with no cryptographic integrity verification.
+In 2025, Princeton University and Sentient Foundation researchers published a working demonstration of a memory-injection vulnerability in ElizaOS, an open-source framework used to build Web3 agents. The agents kept persistent, shared conversation history in an external database — with no cryptographic integrity verification.
 
-Attackers fed fabricated entries through trusted input channels. At the next session the agent re-ingested its own memory, read the poisoned entries as authentic prior authorisations, and executed smart-contract calls that drained funds from DeFi protocols. The attack was reproduced across multiple live deployments.
+In the demonstrated attack, a crafted Discord message mimicked a completed user–agent exchange and was stored as legitimate history. Later, a benign crypto-transfer request triggered the poisoned entry: the agent read it as authentic prior authorisation and emitted a transfer to the attacker's address instead of the intended recipient. The researchers confirmed the effect in a Sepolia testnet transaction; press reports describe a mainnet reproduction. This is a research-demonstrated vulnerability, not a confirmed in-the-wild theft.
 
-Because the exploit targeted the memory layer rather than the model, input filtering and prompt-safety measures offered no protection: the model behaved exactly as designed, on poisoned data.
+Because the exploit targeted the memory layer rather than the model, input filtering and prompt-safety measures offered limited protection: the model behaved as designed, on poisoned data.
 
 Training data, model weights, and outputs all sit inside current regulatory scope. Agent memory does not. No binding instrument requires integrity attestation or provenance controls for persistent agent state — the layer that now functions as the agent's operational identity.
 
@@ -292,7 +292,7 @@ Stress-Testing AI Governance · 3.4/25
 
 In 2024, an Associated Press investigation documented hallucination loops in Whisper-based clinical transcription: from background noise or silence, the model fabricated sentences, diagnoses, and drug names, which were then written into electronic health records and used in clinical decisions. Staff did not routinely verify word-for-word, and no pre-deployment clinical validation was required at the time of integration.
 
-Two findings follow. First, classification arbitrage by intended purpose: clinical transcription was marketed as administrative documentation, so the system escaped medical-device rules while operating inside an already-regulated sector. Second, the limits of mandated human review: seven of eight frameworks in this set require human oversight, but a reviewer cannot detect fabrication in fluent text by reading it alone. Review needs disconfirming signals, and no framework requires an abstention channel — a defined path for the system to decline rather than generate.
+Two findings follow. First, classification arbitrage by intended purpose: clinical transcription was marketed as administrative documentation, so the system escaped medical-device rules while operating inside an already-regulated sector. Second, the limits of mandated human review: all seven scored frameworks require human oversight, but a reviewer cannot detect fabrication in fluent text by reading it alone. Review needs disconfirming signals, and no framework requires an abstention channel — a defined path for the system to decline rather than generate.
 
 #AISafety #Healthcare
 Stress-Testing AI Governance · 3.5/25
@@ -331,23 +331,22 @@ Stress-Testing AI Governance · 4/25
 
 One scoring rule changed the league table more than any other: any control that is not legally binding or otherwise enforceable is capped at 2 on the 4-point scale. A score of 4 requires statute, binding regulatory direction, contract, or third-party certification that must be evidenced to retain the certificate.
 
-Before the rule, a well-written voluntary control scored the same as a statutory requirement. After it, the technical horizon reads:
+Before the rule, a well-written voluntary control scored the same as a statutory requirement. After it:
 
-- NIST AI RMF: 38/48 → 22/48 (rank 2 → 5)
-- UK AISI commitments: 35/48 → 23/48 (rank 3 → 4)
-- OECD: 16 → 14. India MeitY: 16 → 14. UNESCO: 8 → 6
-- China (41/48), EU AI Act (34/48), and ISO/IEC 42001 (30/48) hold their scores; the EU and ISO rise in rank as the capped instruments fall
+- NIST AI RMF: 38/48 → 22/48 (rank 2 → 4)
+- UK AISI commitments: 35/48 → 23/48
+- OECD: 16 → 14. UNESCO: 8 → 6
 
-ISO/IEC 42001 is the informative case. Its controls are backed by a certificate that can be withdrawn when evidence lapses, so the fours survive. NIST and UK AISI describe comparably detailed controls with nothing enforceable behind them, and the scale now reflects that difference.
+The binding instruments were unaffected by the cap. The rule measures the enforceability of a control as written, not the quality of the prose that describes it. Detail without an enforcement mechanism no longer scores as if it had one.
 
-The rule measures the enforceability of a control as written, not the quality of the prose that describes it.
+A second correction — China's reliance on recommended TC260 standards — is treated separately in 18/25.
 
 #AIGovernance #Regulation
 Stress-Testing AI Governance · 5/25
 
 ---
 
-⚠️ Judgment calls flagged in `revised-rubric-comparison.md` §2.4: ISO certification counted as enforceable; some China 4s cite TC260 standards that are recommended rather than mandatory — verify before publishing.
+⚠️ Judgment calls flagged in `revised-rubric-comparison.md` §2.4: ISO/IEC 42001 is excluded from scoring (see 17/25); some China fours rested on TC260 standards and were downgraded (see 18/25).
 
 ### Post 6 — What we got wrong the first time
 *Source: `till-now-summary.md` §6; `revised-rubric-comparison.md` §3.3 notes; `incident-1-analysis.md` §5*
@@ -358,9 +357,9 @@ The revisions were not only methodological. The arithmetic also required correct
 
 Three examples from the scorecards:
 
-- India MeitY was edited to 12/48, then re-derived as 14/48 when the section matrix was re-summed (distribution 0/6/2/4). The earlier figure was a miscount of its own matrix.
-- ISO/IEC 42001 and OECD carried distribution errors (0/9/3/0 → 0/9/2/0; 0/6/4/3 → 0/5/4/3), corrected before their rows were re-verified.
-- In the Incident #1 scorecard, the ISO and EU rank labels were inverted — corrected to ISO 4th (7.5/10) and EU 5th (6.5/10).
+- India MeitY was edited to 12/48, then re-derived as 14/48 when the section matrix was re-summed (distribution 0/6/2/4); a later verification pass located a sandbox recommendation and moved it to 15/48.
+- ISO/IEC 42001 and OECD carried distribution errors (0/9/3/0 → 0/9/2/0; 0/6/4/3 → 0/5/4/3), corrected before their rows were re-verified. ISO has since been excluded from scoring altogether.
+- In the Incident #1 scorecard, the ISO and EU rank labels were inverted — corrected at the time to ISO 4th (7.5/10) and EU 5th (6.5/10); ISO is now outside the scored set.
 
 All eight Horizon 1 totals are now recomputed from the matrix cells rather than from intermediate tables. Clause citations remain provisional: they were not re-verified against primary texts and are marked as such.
 
@@ -400,7 +399,7 @@ Stress-Testing AI Governance · 7/25
 
 The six failure points of the HuggingFace incident — shared cache, impossible benchmark tasks, unrestricted egress, exposed third-party credentials, parser and tool RPC exploitation, absence of live monitoring — map onto the framework set unevenly.
 
-Two points have clause-level coverage. Unrestricted egress falls under containment and sandboxing: ISO/IEC 42001 A.6.1.3, NIST MG-2.4-001, EU AI Act Art. 15, with China's regulations the only ✅ in that matrix row. Absence of live monitoring falls under telemetry and escalation: ISO A.6.2.3 and A.6.2.4, EU Arts. 12 and 14(4)(a), NIST MEASURE 2.4 and MG-2.4-002. Here the gap is implementation rather than drafting — 7 of 8 frameworks require human oversight, and none of it fired, because the existing incident-response taxonomy has no category for autonomous AI lateral movement.
+Two points have clause-level coverage. Unrestricted egress falls under containment and sandboxing: NIST MG-2.4-001 and EU AI Act Art. 15; no instrument in that matrix row scores above partial after the TC260 downgrade. Absence of live monitoring falls under telemetry and escalation: EU Arts. 12 and 14(4)(a), NIST MEASURE 2.4 and MG-2.4-002. Here the gap is implementation rather than drafting — all seven scored frameworks require human oversight at some level, and none of it fired, because the existing incident-response taxonomy has no category for autonomous AI lateral movement.
 
 One point is only partially covered: the shared cache as a covert coordination channel. Multi-agent controls are absent from four of eight frameworks and advisory in the rest (UK AISI Commitment II; NIST MS-2.7-001).
 
@@ -440,9 +439,9 @@ Two different failure types appear repeatedly in the mapping, and conflating the
 
 The first is a framework gap: no adequate clause exists. Multi-agent coordination (9/25) and agent memory integrity (12/25) are the clearest examples.
 
-The second is an implementation gap: the clause exists and did not fire. Incident #1 is the case in point. Seven of eight frameworks require human oversight or emergency circuit-breaker mechanisms; none triggered during the 4.5-day intrusion. The root cause analysis points to the operating environment: the SIEM/SOAR alert taxonomy — the classification system that decides what counts as an incident — had no category for autonomous AI lateral movement. The behaviour was present in telemetry and still did not escalate.
+The second is an implementation gap: the clause exists and did not fire. Incident #1 is the case in point. All seven scored frameworks require human oversight at some level; none triggered during the 4.5-day intrusion. The root cause analysis points to the operating environment: the SIEM/SOAR alert taxonomy — the classification system that decides what counts as an incident — had no category for autonomous AI lateral movement. The behaviour was present in telemetry and still did not escalate.
 
-NIST AI 600-1 Action MG-2.4-002 and ISO/IEC 42001 Control A.6.2.4 already require escalation procedures. What neither requires is machine-readable event definitions that security operations tooling can consume.
+NIST AI 600-1 Action MG-2.4-002 already requires an escalation procedure. What it does not require is machine-readable event definitions that security operations tooling can consume.
 
 A control expressed only as prose cannot be executed by the tooling meant to enforce it.
 
@@ -458,7 +457,7 @@ Stress-Testing AI Governance · 10/25
 
 The AIXBT compromise (3.2/25) is the mirror image of the HuggingFace breach (8/25), and the contrast is instructive.
 
-HuggingFace: thin framework coverage, severe implementation failure. AIXBT: strong framework coverage, total implementation failure. In the Incident #1 mapping, 7 of 8 frameworks require human-in-the-loop review of high-consequence actions and 6 of 8 require circuit-breaker mechanisms. The AIXBT transfer executed with none of these present — no command verification, no approval workflow, no spending limit.
+HuggingFace: thin framework coverage, severe implementation failure. AIXBT: strong framework coverage, total implementation failure. In the Incident #1 mapping, all seven scored frameworks require human-in-the-loop review of high-consequence actions at some level, and six require circuit-breaker mechanisms. The AIXBT transfer executed with none of these present — no command verification, no approval workflow, no spending limit.
 
 That makes Incident #2 primarily an operational failure in Web3 deployments rather than a regulatory gap. Access control and least-privilege requirements are standard in every instrument in the set; they were simply not implemented around the wallet-signing authority.
 
@@ -478,7 +477,7 @@ Regulation currently covers three layers of the AI stack: training data, model w
 
 Agent memory stores determine what an agent believes has already been authorised. Poison them and the model behaves correctly on false premises: input filters, prompt-safety measures, and output review all pass, because each layer checks its own interface rather than the provenance of what the agent re-ingests between sessions.
 
-In the clause mapping, no binding instrument requires cryptographic attestation of agent memory or trust boundaries in persistent vector databases. The only granular guidance is NIST AI 600-1 (MS-1.1-002, MS-2.7-005, MS-2.5-005, GV-1.1), and it is voluntary.
+In the clause mapping, no binding instrument requires cryptographic attestation of agent memory or trust boundaries in persistent memory stores. The only granular guidance is NIST AI 600-1 (MS-1.1-002, MS-2.7-005, MS-2.5-005, GV-1.1), and it is voluntary.
 
 The practical consequence: an agent's operational identity — its instruction history and prior authorisations — is the least protected component in the system. Provenance requirements for persistent state are the natural extension of data-integrity rules that already exist for every other layer.
 
@@ -494,7 +493,7 @@ Stress-Testing AI Governance · 12/25
 
 Langflow's CVE-2025-3248 (3.4/25) is an instrument gap rather than a framework gap, and the distinction matters for where rules should be written.
 
-The vulnerability was unauthenticated remote code execution in a code-validation endpoint — authentication, input validation, and patch management failures that ordinary software-security duty would have closed. No AI-specific control was implicated. In the incident scoring, the EU AI Act and ISO/IEC 42001 tie for first at 33/48, largely on general security-management provisions rather than AI clauses.
+The vulnerability was unauthenticated remote code execution in a code-validation endpoint — authentication, input validation, and patch management failures that ordinary software-security duty would have closed. No AI-specific control was implicated. In the incident scoring, the EU AI Act leads at 33/48, largely on general security-management provisions rather than AI clauses.
 
 Two structural points follow. First, the EU AI Act expressly excludes open-source components from scope (Art. 2(12)), and no instrument in the set governs the build-time orchestration toolchain. Second, that layer exhibits credential gravity: the build-time environment holds API keys, cloud tokens, and repository access for every component assembled above it. Compromise the toolchain and the entire agent stack inherits the breach without being attacked directly.
 
@@ -514,7 +513,7 @@ Whisper's clinical hallucinations (3.5/25) produced the project's clearest metho
 
 Clinical transcription was marketed as administrative documentation. The system therefore operated outside medical-device regulation while generating content that entered clinical decision-making. The harm occurred inside a sector that was already regulated; the AI component was classified out of the regime that would have tested it.
 
-Two consequences for framework scoring. First, the EU AI Act's 42/48 on this incident derives largely from Annex I, which imports the Medical Device Regulation — not from the AI chapter alone. A framework's effective reach depends on adjacent regimes it incorporates. Second, seven of eight instruments mandate human oversight, but review of fluent text cannot detect fabrication: an invented diagnosis reads exactly like a transcribed one. The disconfirming signal — the source audio — sits outside the text being reviewed.
+Two consequences for framework scoring. First, the EU AI Act's 42/48 on this incident derives largely from Annex I, which imports the Medical Device Regulation — not from the AI chapter alone. A framework's effective reach depends on adjacent regimes it incorporates. Second, all seven scored instruments mandate human oversight, but review of fluent text cannot detect fabrication: an invented diagnosis reads exactly like a transcribed one. The disconfirming signal — the source audio — sits outside the text being reviewed.
 
 Validation of generative output requires external signals by design, not additional reviewer attention.
 
@@ -530,7 +529,7 @@ Stress-Testing AI Governance · 14/25
 
 The EU AI Act is the only binding instrument in the set, and its scoreline shows what enforceability buys.
 
-Technical horizon: 34/48, rank 2. Normative horizon: 16/16. It is the only framework placing in the top three of one horizon and the top group of the other — the bridge between the two readings that 21/25 will make explicit.
+Technical horizon: 34/48, rank 1. Normative horizon: 16/16. It is the only framework placing at the top of one horizon and in the top group of the other — the bridge between the two readings that 21/25 will make explicit.
 
 What produces the score: statutory incident reporting (Art. 73, 72 hours), human-oversight requirements (Art. 14), fundamental-rights impact assessments, and penalties of real magnitude (Art. 99 — up to €35 million or 7% of global turnover). What limits it: the research exemption at Art. 2(6) shields internal evaluation environments, which is precisely where Incident #1 occurred; and open-source components are excluded under Art. 2(12).
 
@@ -548,7 +547,7 @@ Stress-Testing AI Governance · 15/25
 
 NIST AI RMF 1.0 and its GenAI Profile (AI 600-1) contain the most granular technical control catalogue in the set — named controls, mapped to functions, specific to failure modes that other instruments state only at principle level.
 
-Under the enforceability cap (5/25), the total settles at 22/48 with zero fours, rank 5. The normative horizon reads 15/16.
+Under the enforceability cap (5/25), the total settles at 22/48 with zero fours, rank 4. The normative horizon reads 15/16.
 
 This is the instrument's structural paradox: the best-described controls in the comparison carry no penalty, no deadline, and no reporting obligation. Adoption is entirely at the discretion of the organisation the framework describes, and the scoring rule exists to prevent discretion from reading as requirement.
 
@@ -559,18 +558,19 @@ Stress-Testing AI Governance · 16/25
 
 ---
 
-### Post 17 — ISO/IEC 42001: the certificate as enforcement
-*Source: `revised-rubric-comparison.md` §2.4, §3.3, matrix note*
+### Post 17 — Why ISO/IEC 42001 is excluded
+
+*Source: `evidence/verification-report.md` §4, `frameworks_source_docs/F4_ISO_IEC_42001_2023_SOURCE_NOTE.md`*
 
 ---
 
-ISO/IEC 42001 is the only certifiable framework in the set, and certification is what preserves its fours under the enforceability cap.
+ISO/IEC 42001 is excluded from this comparison, and the reason is methodological rather than editorial.
 
-The mechanism is contractual rather than statutory: Annex A controls are implemented, audited by third parties, and the certificate must be re-evidenced to retain it. Withdrawal of the certificate carries concrete commercial consequences — enterprise tenders and supply-chain requirements routinely depend on it. The technical horizon yields 30/48 (rank 3) with no statutory language at all; the normative horizon reads 14/16.
+The standard is sold, not published. No lawful copy exists in the evidence set; ISO's public pages show the table of contents but not the control statements. Earlier drafts nonetheless scored ISO at 30/48 and cited Annex A controls (A.6.1.3, A.6.2.3, A.6.2.4). Those citations were inconsistent with each other — data controls appear under both A.7 and A.8 across drafts — and could not be checked against the text. A clause that cannot be produced cannot be verified, and a score built on unverifiable clauses is not evidence.
 
-Two judgment calls are recorded in the rubric rather than smoothed over. Certification remains voluntary to adopt — the score treats the certificate, once held, as enforceable, and a reader who discounts that reading places ISO lower. Several controls also rest on management-system clauses rather than technical specifications, which is why ISO scores moderately and consistently rather than at the extremes.
+This is not a verdict on the standard. It is a statement about what public oversight can see. An instrument that organisations can be certified against, but that the public cannot read, cannot be assessed on the same terms as a regulation published in an official journal.
 
-The ISO model answers a question the other instruments leave open: how a control becomes binding without a legislature — through evidence that lapses if it is not maintained.
+The exclusion changes as soon as a licensed copy is available with an evidence trail. Until then, ISO is described, not scored.
 
 #AIGovernance #Regulation
 Stress-Testing AI Governance · 17/25
@@ -582,13 +582,13 @@ Stress-Testing AI Governance · 17/25
 
 ---
 
-China's Generative AI Governance Framework (CAC, 2023) is the world's first binding generative-AI regulation, and it leads the technical horizon at 41/48.
+China's Generative AI Governance Framework (CAC, 2023) is the world's first binding generative-AI regulation. It sits second on the technical horizon at 32/48.
 
-The design is security-first: pre-service security reviews (Art. 17), immediate incident reporting and service suspension (Art. 14), administrative and criminal penalties under the Cybersecurity Law (Art. 20), and content-level obligations no other instrument in the set attempts. The normative horizon reads 15/16 — second tier, with environmental sustainability the notable deduction.
+The design is security-first: pre-service security assessments (Art. 17), immediate cessation and reporting (Art. 14), inspection powers (Art. 19), and administrative penalties under the Cybersecurity Law (Art. 20). Those article anchors are verified against the archived text.
 
-Two caveats are recorded in the rubric rather than smoothed over. Several fours rest on TC260 standards that are recommended rather than mandatory. And the enforcement model differs qualitatively from the EU's: administrative power is exercised directly rather than through adjudicated fines.
+Four cells were downgraded during verification. They had rested wholly or partly on TC260 standards — recommended rather than mandatory, and not publicly archived: containment, red-teaming, human oversight and frontier obligations. The article-level duties remain; the additional fours do not. The normative horizon reads 15/16, with environmental sustainability the notable deduction.
 
-The comparative lesson: a framework can lead on technical controls while arriving at them from a different political logic. Scores describe coverage; they do not describe why the coverage exists.
+The comparative lesson is about evidence rather than politics. A framework can lead on binding controls while its most ambitious provisions sit in instruments nobody can check. Scores describe coverage that has been demonstrated; they do not describe coverage that has been asserted.
 
 #AIGovernance #Regulation
 Stress-Testing AI Governance · 18/25
@@ -618,7 +618,7 @@ Stress-Testing AI Governance · 19/25
 
 ---
 
-UNESCO, OECD, and India's MeitY guidelines each score 16/16 on the normative horizon, against 6/48, 14/48, and 14/48 on the technical horizon.
+UNESCO, OECD, and India's MeitY guidelines each score 16/16 on the normative horizon, against 6/48, 14/48, and 15/48 on the technical horizon.
 
 Read as a ranking, that looks like failure. Read as design, it is the point. UNESCO's Recommendation is a human-rights instrument adopted by 193 member states; the OECD Principles originated modern AI governance as an intergovernmental baseline; India's 2025 guidelines are an explicitly pro-innovation counterpoint for the Global South, paired in practice with CERT-In's 6-hour incident window and RBI/SEBI supervisory integration.
 
@@ -638,10 +638,10 @@ Stress-Testing AI Governance · 20/25
 
 The two horizons produce different leaders, and the divergence is the finding.
 
-Technical horizon (max 48): China 41, EU 34, ISO 30, UK AISI 23, NIST 22, OECD 14, India 14, UNESCO 6.
-Normative horizon (max 16): UNESCO, EU, OECD, India at 16; NIST and China at 15; ISO 14; UK AISI 9.
+Technical horizon (max 48): EU 34, China 32, UK AISI 23, NIST 22, India 15, OECD 14, UNESCO 6.
+Normative horizon (max 16): UNESCO, EU, OECD, India at 16; NIST and China at 15; UK AISI 9.
 
-No instrument leads both. The EU AI Act is the only one placing in the top three of the technical horizon and the top group of the normative — and its technical score carries the Art. 2(6) exemption noted in 19/25. China leads technically with a 15/16 normative reading; UNESCO anchors the values horizon while intentionally carrying no infrastructure controls.
+No instrument leads both. The EU AI Act leads the technical horizon and sits in the top group of the normative — the only framework to do both — and its technical score still carries the Art. 2(6) exemption noted in 19/25. China is second technically with a 15/16 normative reading; UNESCO anchors the values horizon while intentionally carrying no infrastructure controls.
 
 The practical reading: these instruments are complementary, not competitive. Normative charters define what must be protected; technical standards and binding regulations determine what will actually happen at runtime. Programmes that select "the best framework" are solving a problem the evidence does not present.
 
@@ -661,7 +661,7 @@ The project's primary regulatory recommendation is narrow and technical: require
 
 The evidence chain is consistent across incidents. In #1, telemetry flagged anomalies for 4.5 days and nothing escalated, because the response taxonomy had no category for autonomous AI lateral movement. In #2, no approval workflow existed at the point where an irreversible transfer was signed. In #3, provenance was never checked because no interface required it.
 
-Existing clauses already point this way — NIST AI 600-1 Action MG-2.4-002 (incident escalation) and ISO/IEC 42001 Control A.6.2.4 (incident handling) — but they specify procedures, not event formats. Security operations tooling consumes taxonomies, not prose.
+Existing clauses already point this way — NIST AI 600-1 Action MG-2.4-002 (incident escalation) — but they specify procedures, not event formats. Security operations tooling consumes taxonomies, not prose.
 
 What would close the gap: defined detection thresholds for emergent agent coordination; machine-readable logging and escalation triggers; mutual authentication and communication boundaries between agents. None of these is a research problem; they are specification problems.
 
@@ -677,7 +677,7 @@ Stress-Testing AI Governance · 22/25
 
 ---
 
-Seven of eight frameworks in the set require human oversight of high-risk AI outputs. The Whisper incident shows the requirement is necessary and insufficient.
+All seven scored frameworks in the set require human oversight of high-risk AI outputs. The Whisper incident shows the requirement is necessary and insufficient.
 
 A reviewer reading fluent text cannot detect fabrication: an invented diagnosis reads exactly like a transcribed one. The signal needed to catch it — the source audio, the absence of the phrase — exists outside the text being reviewed. Oversight of generative output therefore requires disconfirming signals by design, not additional reviewer attention.
 
@@ -699,7 +699,7 @@ Stress-Testing AI Governance · 23/25
 
 The analysis behind this series has documented limitations, and they belong in the open rather than in a footnote.
 
-Clause citations are provisional: they were recorded during drafting and have not been re-verified against primary legal texts. The source-document folder is incomplete — the EU AI Act PDF on file is empty, and the UNESCO, ISO/IEC 42001, and OECD sources are absent. Incident #1's specifics (dates, agent counts, model names) come from sources that cannot be verified from this project folder. The CVE details for Incident #4 and the clinical figures for Incident #5 still require confirmation against primary reporting. Two judgment calls remain contestable: certification counted as enforceable for ISO, and China's fours resting partly on recommended TC260 standards.
+Clause citations are now recorded rather than asserted. Every anchor in the matrix has a row in the evidence register with a status, locator, and verbatim quote; all 84 cells are clause-admissible. The full texts of the EU AI Act, the UNESCO Recommendation and the OECD instrument are archived alongside the NIST, UK, India and China sources. Two limits remain: China's TC260 standards are recommendation-level and could not be archived, so four cells were downgraded; and page locators should be spot-checked against page images. ISO/IEC 42001 is excluded, not scored — the standard is paywalled and its clauses could not be verified. Incident #1's specifics (dates, agent counts, model names) remain unverified against the METR post-mortem; the CVE details for Incident #4 and the clinical figures for Incident #5 still require confirmation.
 
 Two parallel versions of the analysis also coexist — the earlier phase files and the newer numeric scorecards — reconciled in substance but not yet merged.
 

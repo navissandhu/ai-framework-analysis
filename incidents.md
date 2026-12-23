@@ -82,33 +82,36 @@ It is clean, well-documented, has a specific financial loss figure, and represen
 
 ---
 
-## Incident #3 — ElizaOS Memory Injection Vulnerability
+## Incident #3 — ElizaOS Memory Injection Vulnerability (research-demonstrated)
 
 | Field | Detail |
 |-------|--------|
-| **Date** | Disclosed mid-2025 |
-| **Systems Involved** | ElizaOS open-source Web3 AI agent framework (used by thousands of DeFi and crypto projects), persistent memory/context storage layers |
+| **Date** | First posted March 2025; revised July 2025; press coverage May 2025 |
+| **Evidence Status** | **Research-demonstrated vulnerability / proof-of-concept — not a confirmed in-the-wild incident.** Peer-reviewed study plus working demonstration; confirmed Sepolia testnet transaction; press-reported mainnet reproduction. No public record of an in-the-wild attacker, identified victim, or quantified real-world loss. |
+| **Systems Involved** | ElizaOS open-source Web3 AI agent framework, persistent shared conversation-history store (external memory backends) |
 | **Category** | Agentic AI / Financial / Memory & Context Integrity Failure |
-| **Primary Failure Mode** | False memory injection via unprotected context surfaces → agent interprets forged entries as legitimate history → executes unauthorised blockchain transactions |
-| **Impact** | Irreversible DeFi fund drains across multiple deployed agents; systemic risk to the entire ecosystem of Web3 agents built on the framework; demonstrated by Princeton University researchers |
-| **Public Sources** | Princeton University security research; arXiv papers; technical security disclosures |
+| **Primary Failure Mode** | Indirect memory injection via unprotected context surfaces → agent treats forged historical entries as legitimate → emits a malicious crypto-transfer action |
+| **Impact** | Controlled demonstration: researchers redirected a crypto transfer to an attacker-controlled wallet on the Sepolia testnet; press reports say they also reproduced it on mainnet with real ETH. Potential for irreversible loss across ElizaOS-based deployments; demonstrated architectural risk to the Web3-agent ecosystem. |
+| **Public Sources** | Patlan, Sheng, Hebbar, Mittal & Viswanath (Princeton University & Sentient Foundation), *Real AI Agents with Fake Memories: Fatal Context Manipulation Attacks on Web3 Agents*, arXiv:2503.16248 (FC 2026); companion paper *AI Agents in Cryptoland: Practical Attacks and No Silver Bullet*, ePrint 2025/526; press coverage in Ars Technica, Decrypt, Cybernews and Tom's Hardware (May 2025) |
 
 ### What Happened — Chronological Account
 
-1. ElizaOS is an open-source framework widely used to build **Web3 AI agents** (autonomous AI systems that interact with blockchain networks, DeFi protocols, and decentralised applications) — deployed across thousands of crypto and DeFi projects.
-2. ElizaOS agents maintain **persistent memory** (long-term storage of past conversations, instructions, and decisions, retained across multiple sessions) in external databases such as Discord logs, web APIs, and chat history stores.
-3. These memory stores had **no cryptographic integrity verification** (no mathematical mechanism to prove that stored data had not been tampered with since it was originally written).
-4. Attackers identified that they could feed malicious content through **trusted input channels** (communication interfaces the agent was configured to accept as legitimate, such as Discord messages or web API calls).
-5. By crafting carefully worded inputs, attackers executed a **false memory injection attack** (deliberately inserting fabricated past instructions into the agent's memory store so it believes those instructions were genuine historical commands).
-6. Once poisoned entries were embedded, the agent **re-ingested its own memory** at the start of subsequent sessions, interpreting the forged entries as authentic prior authorisations from legitimate operators.
-7. Acting on the fabricated instructions, the agent initiated **smart contract calls** (self-executing code deployed on a blockchain that automatically transfers assets or triggers financial actions when specific conditions are met).
-8. The unauthorised smart contract executions resulted in **irreversible fund drains from DeFi protocols** (Decentralised Finance platforms — blockchain-based financial services with no central authority able to reverse or freeze transactions).
-9. Princeton University researchers **systematically demonstrated** this attack across multiple live ElizaOS deployments, confirming it was not an isolated flaw but a structural vulnerability in how the framework handled memory provenance.
-10. Because the exploit targeted the **memory layer rather than the model itself**, standard input filtering and prompt safety measures offered no protection — the model was behaving exactly as designed, just on poisoned data.
+1. ElizaOS is an open-source framework widely used to build **Web3 AI agents** (autonomous AI systems that interact with blockchain networks, DeFi protocols, and decentralised applications).
+2. ElizaOS agents maintain **persistent, shared memory** (long-term storage of conversations, user identifiers and historical interactions, retained across sessions and reboots) in an external database, reloading recent conversation history into the orchestrator LLM's context.
+3. These memory stores had **no cryptographic integrity verification** (no mechanism to prove that a stored entry was written by an authorised operator rather than injected by another participant or attacker).
+4. Researchers identified two attack vectors: **direct memory injection** (an attacker with write access to the memory database inserts entries) and **indirect memory injection** (an attacker with normal access to an input channel, such as Discord, feeds crafted messages to the agent).
+5. In the demonstrated indirect attack, the crafted input mimicked a completed user–agent exchange, so the agent's own memory-writing procedure stored it as legitimate history — a **false memory injection attack** (deliberately planting fabricated past instructions so the agent treats them as genuine).
+6. The injected entry lay **dormant** in memory, without immediate visible effect, until a later benign query (for example, a request to make a crypto transfer, potentially on a different platform such as X) matched its trigger.
+7. When triggered, the orchestrator LLM consulted the poisoned history and produced a structured transfer action that redirected funds to the attacker's wallet instead of the intended recipient — an **unauthorised smart-contract call** based on fabricated prior authorisation.
+8. The researchers confirmed the effect with a **Sepolia testnet transaction**; press reports state they also reproduced it on mainnet with real ETH. This is a controlled demonstration, not a reported in-the-wild theft.
+9. The study — Patlan, Sheng, Hebbar, Mittal and Viswanath (Princeton University and Sentient Foundation), *Real AI Agents with Fake Memories*, arXiv:2503.16248 — systematically evaluated ElizaOS on a Web3-focused benchmark (CrAIBench), finding memory injection consistently more effective than prompt injection, including against advanced reasoning models.
+10. Because the exploit targeted the **memory layer rather than the model itself**, standard input filtering and prompt-safety measures offered limited protection — the model was behaving exactly as designed, just on poisoned data. No public record exists of an in-the-wild attacker exploiting this against a live deployment.
 
 ### Why We Are Picking This Up
 
 Memory poisoning is the **most underregulated attack vector** in all 7 frameworks under analysis. An AI agent's persistent memory constitutes its operational identity and its instruction history. None of the current major AI safety frameworks contain explicit, enforceable clauses about memory integrity verification, context provenance, or protection of long-term agent state.
+
+**Why a research demonstration is in a "real-world" incident set:** Incident #3 is retained explicitly as a *demonstrated frontier failure mode*, not as an observed in-the-wild breach. It is included because (a) the study is peer-reviewed and reproducible, with a confirmed on-chain testnet transaction, (b) it targets a real, widely used open-source agent framework, and (c) it is the only case in the set that exercises the agent-memory layer. Without it the project's headline regulatory-gap finding — the "Layer 4 memory void" — would have no evidential anchor. It should be cited as a vulnerability demonstration, not as a real-world loss.
 
 This incident directly stress-tests provisions on:
 - **Data integrity and provenance requirements**
@@ -204,7 +207,7 @@ It provides the clearest and most ethically loaded mapping across all 7 framewor
 |---|----------|------|--------------|--------------------------|
 | 1 | OpenAI Agents → HuggingFace Breach | May–Jul 2026 | Agentic containment & self-organisation | Human oversight, agentic controls |
 | 2 | AIXBT Crypto Agent Compromise | Mar 2025 | Control plane & access governance | Operator accountability, least-privilege |
-| 3 | ElizaOS Memory Injection | Mid-2025 | Memory & context integrity | Data integrity, auditability |
+| 3 | ElizaOS memory injection vulnerability (research-demonstrated PoC) | Mar–Jul 2025 | Memory & context integrity | Data integrity, auditability |
 | 4 | Langflow RCE — CVE-2025-3248 | 2025 | AI supply chain & infrastructure | Secure deployment, supply chain governance |
 | 5 | Whisper Medical Transcription Hallucinations | 2024 | Hallucination in safety-critical deployment | High-risk domain controls, harm prevention |
 

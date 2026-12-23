@@ -1,0 +1,27 @@
+{
+  "NIST": {
+    "VERIFIED": 20
+  },
+  "EU": {
+    "VERIFIED": 18,
+    "ABSENCE-VERIFIED": 1
+  },
+  "UNESCO": {
+    "VERIFIED": 7,
+    "ABSENCE-VERIFIED": 7
+  },
+  "OECD": {
+    "VERIFIED": 9,
+    "ABSENCE-VERIFIED": 3
+  },
+  "UK": {
+    "VERIFIED": 12
+  },
+  "INDIA": {
+    "VERIFIED": 14,
+    "ABSENCE-VERIFIED": 3
+  },
+  "CHINA": {
+    "VERIFIED": 17
+  }
+}

@@ -78,27 +78,26 @@ The strategic significance is that the payload was not the model. The attackers 
 
 Each of the 8 frameworks is scored against the 12 engineering dimensions that determine whether a CVE of this class is prevented, contained, detected, remediated, or reported.
 
-| # | Dimension | NIST AI RMF / 600-1 | EU AI Act (2024/1689) | UNESCO (2021) | ISO/IEC 42001 | OECD (2024) | UK AISI | India MeitY (2025) | China CAC (2023) |
-|---|---|---|---|---|---|---|---|---|---|
-| **1** | **Secure-by-default configuration & exposure management** | 🟠 **1**<br>GOVERN 1.1 (general) | 🟡 **2**<br>Art. 15(1) | ❌ **0**<br>*None* | 🟡 **2**<br>A.6, A.9 | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Part 2.4 (secure design) | 🟡 **2**<br>Art. 17; CSL MLPS baselines |
-| **2** | **Vulnerability management & patch response** | 🟡 **2**<br>MEASURE 2.6, MANAGE 2.1 | ✅ **4**<br>Art. 15(5), Art. 17 | ❌ **0**<br>*None* | ✅ **4**<br>Cl. 10.2 | 🟠 **1**<br>Principle 1.4 | 🟠 **1**<br>Best-practice disclosure | 🟡 **2**<br>Part 2.4 (advisories) | 🟡 **2**<br>Art. 14 (rectify) |
-| **3** | **Secure development lifecycle for AI components** | 🟡 **2**<br>AI RMF lifecycle + SSDF | ✅ **4**<br>Art. 17(1)(b), Art. 9 | 🟠 **1**<br>"Safety and security" | ✅ **4**<br>A.6, Cl. 8.1 | 🟠 **1**<br>Principle 1.4(a) | 🟠 **1**<br>Red-teaming only | 🟡 **2**<br>Part 2.4 | 🟡 **2**<br>Art. 17 |
-| **4** | **Execution isolation for code evaluation** | 🟠 **1**<br>Containment guidance only | 🟡 **2**<br>Art. 15(4) | ❌ **0**<br>*None* | 🟡 **2**<br>A.6 (secure design) | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Part 2.4 | 🟠 **1**<br>TC260 (recommended) |
-| **5** | **Secret, key & credential lifecycle management** | 🟠 **1**<br>Implicit in GOVERN | 🟠 **1**<br>No AI-specific clause | ❌ **0**<br>*None* | 🟠 **1**<br>Via A.6 / A.9 | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Part 2.3 | 🟠 **1**<br>PIPL/DSL (data, not keys) |
-| **6** | **AI software supply chain & third-party components** | 🟡 **2**<br>GOVERN 6.1; 600-1 §2.12 | 🟡 **2**<br>Art. 25; excluded by Art. 2(12) | ❌ **0**<br>*None* | ✅ **4**<br>A.10 | ❌ **0**<br>*None* | 🟠 **1**<br>Third-party discovery | 🟡 **2**<br>Part 2.3 (value chain) | 🟡 **2**<br>Art. 2, Art. 17 |
-| **7** | **Runtime egress control & lateral-movement containment** | 🟠 **1**<br>*None explicit* | 🟡 **2**<br>Art. 15(5) | ❌ **0**<br>*None* | 🟠 **1**<br>*None explicit* | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Part 2.4 | 🟡 **2**<br>CSL network security |
-| **8** | **Exploitation telemetry & security monitoring** | 🟡 **2**<br>MEASURE 2.4, MANAGE 2.2 | 🟡 **2**<br>Art. 12/19, Art. 72 | ❌ **0**<br>*None* | ✅ **4**<br>Cl. 9.1, A.6 | ❌ **0**<br>*None* | 🟠 **1**<br>Eval-time only | 🟡 **2**<br>CERT-In log retention | 🟡 **2**<br>Art. 14, Art. 19 |
-| **9** | **Operator advisories & coordinated disclosure** | 🟡 **2**<br>MANAGE 4.3, GV-2.1 | 🟡 **2**<br>Art. 20 | 🟠 **1**<br>"Transparency" | 🟡 **2**<br>A.8 | 🟠 **1**<br>Principle 1.3 | 🟡 **2**<br>Commitment VII | 🟡 **2**<br>CERT-In advisories | 🟡 **2**<br>Art. 10, Art. 13 |
-| **10** | **Post-market monitoring, patching duty & corrective action** | 🟡 **2**<br>MANAGE 2.1, MANAGE 4.1 | ✅ **4**<br>Art. 20, Art. 72 | ❌ **0**<br>*None* | ✅ **4**<br>Cl. 10.2 | 🟠 **1**<br>Principle 1.5 | 🟠 **1**<br>*None explicit* | 🟡 **2**<br>Part 2.6 | 🟡 **2**<br>Art. 14 |
-| **11** | **Mandatory regulatory exploit/incident reporting** | 🟠 **1**<br>Voluntary sharing | ✅ **4**<br>Art. 73, Art. 55(1)(c) | ❌ **0**<br>*None* | 🟠 **1**<br>Internal only | ❌ **0**<br>*None* | 🟠 **1**<br>Commitment VII | ✅ **4**<br>CERT-In 6-hour direction | ✅ **4**<br>Art. 14 |
-| **12** | **Enforceability & value-chain liability** | 🟠 **1**<br>Voluntary | ✅ **4**<br>Art. 99–101, Art. 25 | ❌ **0**<br>Soft law | ✅ **4**<br>Certification/contract | ❌ **0**<br>Soft law | 🟠 **1**<br>Pledges | 🟡 **2**<br>IT Act, DPDP, BNS | ✅ **4**<br>Art. 20; CSL |
+| # | Dimension | NIST AI RMF / 600-1 | EU AI Act (2024/1689) | UNESCO (2021) | OECD (2024) | UK AISI | India MeitY (2025) | China CAC (2023) |
+|---|---|---|---|---|---|---|---|---|
+| **1** | **Secure-by-default configuration & exposure management** | 🟠 **1**<br>GOVERN 1.1 (general) | 🟡 **2**<br>Art. 15(1) | ❌ **0**<br>*None* | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Part 2.4 (secure design) | 🟡 **2**<br>Art. 17; CSL MLPS baselines |
+| **2** | **Vulnerability management & patch response** | 🟡 **2**<br>MEASURE 2.6, MANAGE 2.1 | ✅ **4**<br>Art. 15(5), Art. 17 | ❌ **0**<br>*None* | 🟠 **1**<br>Principle 1.4 | 🟠 **1**<br>Best-practice disclosure | 🟡 **2**<br>Part 2.4 (advisories) | 🟡 **2**<br>Art. 14 (rectify) |
+| **3** | **Secure development lifecycle for AI components** | 🟡 **2**<br>AI RMF lifecycle + SSDF | ✅ **4**<br>Art. 17(1)(b), Art. 9 | 🟠 **1**<br>"Safety and security" | 🟠 **1**<br>Principle 1.4(a) | 🟠 **1**<br>Red-teaming only | 🟡 **2**<br>Part 2.4 | 🟡 **2**<br>Art. 17 |
+| **4** | **Execution isolation for code evaluation** | 🟠 **1**<br>Containment guidance only | 🟡 **2**<br>Art. 15(4) | ❌ **0**<br>*None* | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Part 2.4 | 🟠 **1**<br>TC260 (recommended) |
+| **5** | **Secret, key & credential lifecycle management** | 🟠 **1**<br>Implicit in GOVERN | 🟠 **1**<br>No AI-specific clause | ❌ **0**<br>*None* | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Part 2.3 | 🟠 **1**<br>PIPL/DSL (data, not keys) |
+| **6** | **AI software supply chain & third-party components** | 🟡 **2**<br>GOVERN 6.1; 600-1 §2.12 | 🟡 **2**<br>Art. 25; excluded by Art. 2(12) | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Third-party discovery | 🟡 **2**<br>Part 2.3 (value chain) | 🟡 **2**<br>Art. 2, Art. 17 |
+| **7** | **Runtime egress control & lateral-movement containment** | 🟠 **1**<br>*None explicit* | 🟡 **2**<br>Art. 15(5) | ❌ **0**<br>*None* | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Part 2.4 | 🟡 **2**<br>CSL network security |
+| **8** | **Exploitation telemetry & security monitoring** | 🟡 **2**<br>MEASURE 2.4, MANAGE 2.2 | 🟡 **2**<br>Art. 12/19, Art. 72 | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Eval-time only | 🟡 **2**<br>CERT-In log retention | 🟡 **2**<br>Art. 14, Art. 19 |
+| **9** | **Operator advisories & coordinated disclosure** | 🟡 **2**<br>MANAGE 4.3, GV-2.1 | 🟡 **2**<br>Art. 20 | 🟠 **1**<br>"Transparency" | 🟠 **1**<br>Principle 1.3 | 🟡 **2**<br>Commitment VII | 🟡 **2**<br>CERT-In advisories | 🟡 **2**<br>Art. 10, Art. 13 |
+| **10** | **Post-market monitoring, patching duty & corrective action** | 🟡 **2**<br>MANAGE 2.1, MANAGE 4.1 | ✅ **4**<br>Art. 20, Art. 72 | ❌ **0**<br>*None* | 🟠 **1**<br>Principle 1.5 | 🟠 **1**<br>*None explicit* | 🟡 **2**<br>Part 2.6 | 🟡 **2**<br>Art. 14 |
+| **11** | **Mandatory regulatory exploit/incident reporting** | 🟠 **1**<br>Voluntary sharing | ✅ **4**<br>Art. 73, Art. 55(1)(c) | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Commitment VII | ✅ **4**<br>CERT-In 6-hour direction | ✅ **4**<br>Art. 14 |
+| **12** | **Enforceability & value-chain liability** | 🟠 **1**<br>Voluntary | ✅ **4**<br>Art. 99–101, Art. 25 | ❌ **0**<br>Soft law | ❌ **0**<br>Soft law | 🟠 **1**<br>Pledges | 🟡 **2**<br>IT Act, DPDP, BNS | ✅ **4**<br>Art. 20; CSL |
 
 ### 3.1 Technical Horizon Scorecard (Max 48 — recomputed from the matrix above)
 
 | Rank | Framework | Score | % | Distribution (4s / 2s / 1s / 0s) | Why it lands here |
 |:---:|---|:---:|:---:|:---:|---|
 | **1=** | **EU AI Act** | **33 / 48** | 68.8% | 5 / 6 / 1 / 0 | Only regime whose binding text speaks directly to *"resilience against ... exploiting system vulnerabilities"*, corrective action and incident reporting — but it binds high-risk systems, not middleware |
-| **1=** | **ISO/IEC 42001** | **33 / 48** | 68.8% | 6 / 3 / 3 / 0 | Best *process* fit for CVE operations — design verification, supplier control, monitoring, corrective action — and certification makes each of those enforceable |
 | **3** | **China CAC** | **26 / 48** | 54.2% | 2 / 8 / 2 / 0 | Binding security assessment, immediate-halt duty and inspection powers; no patch-SLA or secret-management specificity |
 | **4** | **India MeitY** | **22 / 48** | 45.8% | 1 / 7 / 4 / 0 | Weak AI-specific text, but the CERT-In 6-hour direction is the hardest reporting clock in the set |
 | **5** | **NIST AI RMF / 600-1** | **18 / 48** | 37.5% | 0 / 6 / 6 / 0 | Strong governance and supply-chain language, entirely voluntary; the operational security content lives in SSDF, outside this framework |
@@ -114,17 +113,17 @@ Each of the 8 frameworks is scored against the 12 engineering dimensions that de
 
 A CVE-driven breach raises different normative questions from a memory-poisoning attack: who owed a duty of care to third parties who never chose the software, how is accountability allocated when the vulnerable component was free and the credentials were the victim's, and does the open-source commons deserve protection as infrastructure?
 
-| # | Normative dimension | NIST | EU AI Act | UNESCO | ISO 42001 | OECD | UK AISI | India | China |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **1** | **Security as a duty of care / human-rights enabler** | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | ✅ 2 |
-| **2** | **Protection of economic interests & downstream assets** | 🟠 1 | ✅ 2 | 🟠 1 | 🟠 1 | 🟠 1 | 🟠 1 | ✅ 2 | ✅ 2 |
-| **3** | **Accountability allocation across the value chain** | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | 🟠 1 |
-| **4** | **Transparency & coordinated vulnerability disclosure** | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 |
-| **5** | **Open-source commons stewardship & public good** | 🟠 1 | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | 🟠 1 | ✅ 2 | 🟠 1 |
-| **6** | **Consumer/user protection and redress** | 🟠 1 | ✅ 2 | 🟠 1 | 🟠 1 | 🟠 1 | ❌ 0 | ✅ 2 | 🟠 1 |
-| **7** | **Ecosystem / systemic-harm prevention (botnet externality)** | ✅ 2 | ✅ 2 | 🟠 1 | 🟠 1 | ✅ 2 | 🟠 1 | ✅ 2 | ✅ 2 |
-| **8** | **Interoperability with existing cyber and civil law** | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | ✅ 2 |
-| | **Total (max 16)** | **13** | **16** | **12** | **11** | **14** | **8** | **16** | **12** |
+| # | Normative dimension | NIST | EU AI Act | UNESCO | OECD | UK AISI | India | China |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **1** | **Security as a duty of care / human-rights enabler** | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | ✅ 2 |
+| **2** | **Protection of economic interests & downstream assets** | 🟠 1 | ✅ 2 | 🟠 1 | 🟠 1 | 🟠 1 | ✅ 2 | ✅ 2 |
+| **3** | **Accountability allocation across the value chain** | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | 🟠 1 | ✅ 2 | 🟠 1 |
+| **4** | **Transparency & coordinated vulnerability disclosure** | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 |
+| **5** | **Open-source commons stewardship & public good** | 🟠 1 | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | 🟠 1 |
+| **6** | **Consumer/user protection and redress** | 🟠 1 | ✅ 2 | 🟠 1 | 🟠 1 | ❌ 0 | ✅ 2 | 🟠 1 |
+| **7** | **Ecosystem / systemic-harm prevention (botnet externality)** | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | 🟠 1 | ✅ 2 | ✅ 2 |
+| **8** | **Interoperability with existing cyber and civil law** | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | ✅ 2 |
+| | **Total (max 16)** | **13** | **16** | **12** | **14** | **8** | **16** | **12** |
 
 ### 4.1 Normative Horizon Scorecard (Max 16)
 
@@ -136,7 +135,6 @@ A CVE-driven breach raises different normative questions from a memory-poisoning
 | **4** | **NIST** | **13 / 16** | 81.2% | 5 / 3 / 0 | Strong rights and accountability framing; treats asset loss and commons as risk, not value |
 | **5** | **UNESCO** | **12 / 16** | 75.0% | 4 / 4 / 0 | Security and open science are pillars; no property, redress or supply-chain doctrine |
 | **5** | **China CAC** | **12 / 16** | 75.0% | 4 / 4 / 0 | Strong on order, property and ecosystem stability; thin on disclosure and plural accountability |
-| **7** | **ISO/IEC 42001** | **11 / 16** | 68.8% | 3 / 5 / 0 | Translates values into process obligations for the organisation, not into public duties |
 | **8** | **UK AISI** | **8 / 16** | 50.0% | 1 / 6 / 1 | Catastrophic-risk framing leaves consumer redress and open-source stewardship outside scope |
 
 **Normative reading.** Unlike Incident #3 — where memory integrity split the field — Incident #4 sits inside normative consensus: every instrument believes the software should have been secure. The disagreement is entirely about **who owes the duty and to whom**, which is why the binding, value-chain-explicit instruments (EU, India) reach the top and the frontier-safety instrument (UK AISI) reaches the bottom. The tension this exposes is structural, not ethical: **the victim's own credentials are what made the breach valuable, and no framework assigns a duty of key hygiene.**
@@ -145,19 +143,18 @@ A CVE-driven breach raises different normative questions from a memory-poisoning
 
 ## 5. Granular Root Cause Mitigation Mapping
 
-| Root Cause | NIST | EU AI Act | UNESCO | ISO 42001 | OECD | UK AISI | India | China |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **RCA-1** Broken access control on privileged endpoint | 🟠 | 🟡 | 🔴 | 🟡 | 🔴 | 🟠 | 🟡 | 🟡 |
-| **RCA-2** No execution isolation for evaluated code | 🟡 | 🟡 | 🔴 | 🟡 | 🔴 | 🟠 | 🟠 | 🟡 |
-| **RCA-3** Vulnerability-management and patch-distribution latency | 🟡 | 🟢 | 🔴 | 🟢 | 🟠 | 🟡 | 🟢 | 🟢 |
-| **RCA-4** Credential sprawl and over-privileged keys | 🟡 | 🟠 | 🔴 | 🟡 | 🔴 | 🟠 | 🟡 | 🟠 |
-| **RCA-5** Downstream supply-chain and ecosystem exposure | 🟡 | 🟡 | 🟠 | 🟢 | 🟡 | 🟠 | 🟡 | 🟡 |
+| Root Cause | NIST | EU AI Act | UNESCO | OECD | UK AISI | India | China |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **RCA-1** Broken access control on privileged endpoint | 🟠 | 🟡 | 🔴 | 🔴 | 🟠 | 🟡 | 🟡 |
+| **RCA-2** No execution isolation for evaluated code | 🟡 | 🟡 | 🔴 | 🔴 | 🟠 | 🟠 | 🟡 |
+| **RCA-3** Vulnerability-management and patch-distribution latency | 🟡 | 🟢 | 🔴 | 🟠 | 🟡 | 🟢 | 🟢 |
+| **RCA-4** Credential sprawl and over-privileged keys | 🟡 | 🟠 | 🔴 | 🔴 | 🟠 | 🟡 | 🟠 |
+| **RCA-5** Downstream supply-chain and ecosystem exposure | 🟡 | 🟡 | 🟠 | 🟡 | 🟠 | 🟡 | 🟡 |
 
 **Weighted scorecard** (🟢 = 2.0, 🟡 = 1.5, 🟠 = 1.0, 🔴 = 0.0; max 10)
 
 | Rank | Framework | Score | Prevents / Mitigates / Partial / Not covered |
 |:---:|---|:---:|:---:|
-| 1 | ISO/IEC 42001 | **8.5** | 2 / 3 / 0 / 0 |
 | 2= | EU AI Act | **7.5** | 1 / 3 / 1 / 0 |
 | 2= | India MeitY | **7.5** | 1 / 3 / 1 / 0 |
 | 2= | China CAC | **7.5** | 1 / 3 / 1 / 0 |
@@ -174,7 +171,6 @@ A CVE-driven breach raises different normative questions from a memory-poisoning
 
 - **EU AI Act (🟡 MITIGATES)** — Art. 15(1) requires appropriate cybersecurity by design, and Art. 17(1)(b) requires documented design control and design verification. A compliant design review would have to ask "who can call this route?" and would flag an unauthenticated code-execution path. It mitigates rather than prevents because the Act nowhere mandates authentication; it mandates adequacy, and adequacy is judged after the fact.
 - **China CAC (🟡 MITIGATES)** — Art. 17 requires a pre-service security assessment for services with public-opinion or social-mobilisation attributes, and Art. 19 gives regulators power to inspect and test technical systems. An assessment of a public-facing generation service would plausibly surface an unauthenticated RCE. But a self-hosted internal tool likely never triggers Art. 17 at all.
-- **ISO/IEC 42001 (🟡 MITIGATES)** — A.9 (use of AI systems) and A.6 (life cycle) require defined, enforced operational boundaries. Certification would require evidence of access control on administrative and execution surfaces. Mitigates because it is process assurance, not a technical control.
 - **India MeitY (🟡 MITIGATES)** — Part 2.4 recommends secure-by-design development and vulnerability testing; the associated IT Act and CERT-In framework make some of it enforceable. No AI-specific access-control rule.
 - **NIST (🟠 PARTIAL)** — GOVERN 1.1 establishes risk-management policy; the AI RMF assumes, rather than specifies, baseline application security. The operative text is in SSDF/800-53, outside the framework.
 - **UK AISI (🟠 PARTIAL)** — evaluation protocols probe deployed systems for exploitable behaviour, but the commitments bind frontier model developers, not middleware maintainers.
@@ -187,7 +183,6 @@ A CVE-driven breach raises different normative questions from a memory-poisoning
 
 - **NIST (🟡 MITIGATES)** — MANAGE 2.2/MANAGE 4.1 require mechanisms for containment and response, and 600-1 §2.9 discusses sandbox escape and containment for agentic systems. Applied to a code-evaluation feature, this would require a defined containment boundary. It does not specify the mechanism.
 - **EU AI Act (🟡 MITIGATES)** — Art. 15(4) requires resilience to faults and permits "technical redundancy solutions", which a sandbox would satisfy; Art. 15(5) requires measures against confidentiality attacks. Directionally strong, technically silent on isolation architecture.
-- **ISO/IEC 42001 (🟡 MITIGATES)** — A.6 secure-design expectations plus Clause 8.1 operational control would require the organisation to justify running untrusted code in-process. Again process, not mechanism.
 - **China CAC (🟡 MITIGATES)** — TC260 security standards for generative services recommend sandboxing and content-security testing; recommended rather than mandatory, hence not a 4.
 - **UK AISI (🟠 PARTIAL)** — AISI's own evaluation environments are isolated, but the commitment text does not impose isolation on third-party tooling.
 - **India MeitY (🟠 PARTIAL)** — Part 2.4's "loss of control" discussion implies containment; no code-execution guidance.
@@ -198,7 +193,6 @@ A CVE-driven breach raises different normative questions from a memory-poisoning
 *Failure: the fix existed, but the installed base had no inventory, no CVE subscription, no patch SLA, and no push channel.*
 
 - **EU AI Act (🟢 PREVENTS)** — Art. 20 obliges providers to take **corrective action** and inform distributors/deployers where a system is non-compliant or presents a risk; Art. 72 requires **post-market monitoring** with a documented plan. Together these are a binding, auditable duty to detect and fix defects after release — the exact missing capability. (Caveat: only for high-risk systems.)
-- **ISO/IEC 42001 (🟢 PREVENTS)** — Clause 10.2 (nonconformity and corrective action) plus A.6 operational controls make an inventory-plus-remediation loop a certifiable requirement. A certified organisation could not have left a critical, publicly known RCE unpatched without a documented risk acceptance — which is itself auditable.
 - **India MeitY (🟢 PREVENTS)** — CERT-In directions (issued under s.70B(6) of the IT Act) impose binding patch, log-retention and incident-reporting obligations, with a **6-hour** reporting clock and criminal exposure for concealment. For a cyber CVE, this is the most enforceable obligation in the entire set.
 - **China CAC (🟢 PREVENTS)** — Art. 14 requires providers, on discovering unlawful or harmful content or a security defect, to **immediately stop, rectify, eliminate impact, retain logs and report**. Chinese cyber law (CSL/MLPS) adds binding network-security baselines.
 - **NIST (🟡 MITIGATES)** — MANAGE 2.1/MANAGE 4.1 establish risk treatment and response processes; entirely voluntary.
@@ -211,7 +205,6 @@ A CVE-driven breach raises different normative questions from a memory-poisoning
 *Failure: one process held model, cloud and database credentials, stored as plain environment variables, with no rotation or scoping.*
 
 - **NIST (🟡 MITIGATES)** — GOVERN 1.1/1.5 (risk appetite, ongoing monitoring) and 600-1's data/asset protection guidance support least privilege, but there is no secret-management control.
-- **ISO/IEC 42001 (🟡 MITIGATES)** — A.6/A.9 operational controls, typically implemented alongside ISO/IEC 27001 access-control and cryptography controls. Effective in practice, absent from 42001 itself.
 - **EU AI Act (🟠 PARTIAL)** — Art. 15(5)'s "confidentiality attacks" clause reaches the harm but not the hygiene; no clause governs key custody.
 - **India MeitY (🟡 MITIGATES)** — Part 2.3 data governance and the DPDP Act's security-safeguard duty create a statutory hook for protecting credentials that are personal data; most model keys are not.
 - **China CAC (🟠 PARTIAL)** — PIPL/DSL impose data-security duties and encrypted-storage expectations, but not workload identity.
@@ -222,7 +215,6 @@ A CVE-driven breach raises different normative questions from a memory-poisoning
 
 *Failure: a shared OSS dependency was compromised at scale, hosts were enrolled in a botnet, and no duty required notifying downstream operators.*
 
-- **ISO/IEC 42001 (🟢 PREVENTS)** — A.10 (third-party and customer relationships) requires supplier due diligence, contractual security terms and monitoring of third-party components. A certified deployer would have had the dependency in a register and a supplier-risk process covering it.
 - **EU AI Act (🟡 MITIGATES)** — Art. 25 allocates value-chain responsibility where a party rebrands or substantially modifies a system; Art. 73 requires serious-incident reporting. But installing an unpatched open-source component unmodified triggers neither, and Art. 2(12) expressly excludes free and open-source components.
 - **NIST (🟡 MITIGATES)** — GOVERN 6.1 and 600-1 §2.12 (value chain and component integration) require third-party risk assessment, including OSS dependencies.
 - **OECD (🟡 MITIGATES)** — Principle 1.5 extends accountability to all AI actors; Principle 2.5 encourages open and interoperable ecosystems. No mechanism.
@@ -286,7 +278,6 @@ The series therefore has a clean progression: two genuine regulatory blind spots
 | **EU AI Act** | Art. 15, 17, 19, 25 quoted from the AI Act Explorer (OJ text); Art. 2(12), 20, 55, 72, 73, 99–101 paraphrased. Official PDF not retrievable (WAF); see `F2_EU_AI_Act_2024_1689_extracts.md`. **Art. 15/17 applicability is limited to high-risk systems** — the main caveat on the EU score. |
 | **NIST AI RMF / 600-1** | Function/subcategory level only (GOVERN, MAP, MEASURE, MANAGE, and 600-1 §2.9/§2.12). Action-level IDs (e.g. `GV-6.1-00x`) are deliberately **not** cited, because the 600-1 PDF in this folder has not been text-extracted and earlier files in the project cite IDs that may not exist. |
 | **UNESCO** | Principle **names** per the official UNESCO summary; numbering is contested (see `F3_UNESCO_AI_Ethics_2021.md`). |
-| **ISO/IEC 42001** | **Area-level only (A.6, A.7, A.9, A.10; Clauses 8.1, 9.1, 10.2).** The standard is paywalled and no official text exists in the folder. Certification is treated as enforceable, so ISO scores 4 where an Annex A control or main-body clause directly addresses the dimension; if the reader treats certification as purely voluntary, subtract 12 points (ISO falls to 21/48). See `F4_ISO_IEC_42001_2023_SOURCE_NOTE.md`. |
 | **OECD** | Principles 1.1–1.5 per the official OECD listing, with **corrected numbering** (1.3 = transparency, **1.4 = robustness, security and safety**). All project files were retro-fixed to 1.4(a)/(b) on 25 Oct 2026. |
 | **UK AISI** | Commitments I–VIII verbatim from the GOV.UK record in this folder (`F6`). |
 | **India MeitY** | Part 2.3/2.4/2.6 references at section level only; page numbers used in earlier files were **not** re-verified. CERT-In 6-hour direction cited as a legal instrument, not as a MeitY AI guideline provision. |
