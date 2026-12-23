@@ -180,27 +180,39 @@ end note
 ```
 ---
 ### Diagram 5: The AI Governance Stack Disconnect (The Memory Blind Spot)
-*Visualizes the structural regulatory gap across the 4 layers of the AI stack, showing the complete regulatory void at Layer 4 (Persistent Memory & Vector Stores).*
+*Visualizes the structural regulatory gap across the 4 layers of the AI stack: training data, model weights and outputs are regulated; persistent agent memory (Layer 4) is not. This is the same PlantUML view embedded in `incident-3-analysis.md` §5.*
 ```plantuml
 @startuml
 !theme plain
 skinparam backgroundColor #FFFFFF
 skinparam defaultFontName Arial
 skinparam roundCorner 8
-package "The AI Governance Regulatory Stack" {
-    rectangle "LAYER 1: TRAINING & FINE-TUNING DATA\n**REGULATORY STATUS: HEAVILY REGULATED**\n• EU AI Act (Article 10 - Data Quality & Governance)\n• China CAC GenAI Measures (Article 6 - Legitimate Sourcing)\n• India DPDP Act / US Copyright & Fair Use Doctrines" as L1 #D5F5E3;line:green;text:black
-    rectangle "LAYER 2: FOUNDATION MODEL WEIGHTS & COMPUTE\n**REGULATORY STATUS: HEAVILY REGULATED**\n• EU AI Act (Articles 51-55 - GPAI Systemic Risk > 10^25 FLOPs)\n• US Executive Order 14110 / UK AISI Inspect Evaluations\n• Mandatory Adversarial Red-Teaming & Technical Documentation" as L2 #D5F5E3;line:green;text:black
-    rectangle "LAYER 3: INFERENCE OUTPUT & USER INTERFACES\n**REGULATORY STATUS: HEAVILY REGULATED**\n• Synthetic Media Watermarking (C2PA Standards, China CAC Art. 11)\n• Deepfake & CSAM Generation Prohibitions (EU Art. 52, India Sutra 7)\n• Real-Time Output Moderation Filters & Harmful Content Blocks" as L3 #D5F5E3;line:green;text:black
-    rectangle "LAYER 4: AGENT MEMORY, RETRIEVAL & VECTOR CONTEXT\n**REGULATORY STATUS: CRITICAL GLOBAL REGULATORY VOID**\n• Long-Term Vector Databases (Chroma, PGVector, Pinecone)\n• RAG Ingestion Trust Boundaries & Context Deserialization\n• Semantic State Serialization & Cross-Session Memory Stores\n• Tool Call Parameter Derivation from Unauthenticated Prompts" as L4 #FADBD8;line:red;text:black
+title Incident #3 — The AI Governance Stack Disconnect (Agent-Memory Blind Spot)
+
+package "Layers 1–3: Regulated scope" {
+  rectangle "LAYER 1 — TRAINING & FINE-TUNING DATA\nHEAVILY REGULATED\n• EU AI Act Art. 10 (data quality & governance)\n• China CAC Measures Art. 6 (training-data requirements)\n• India MeitY / DPDP / copyright & privacy regimes" as L1 #D5F5E3;line:green;text:black
+
+  rectangle "LAYER 2 — MODEL WEIGHTS & COMPUTE\nHEAVILY REGULATED\n• EU AI Act Arts. 51–55 (GPAI & systemic-risk obligations)\n• UK AISI Frontier AI Safety Commitments (voluntary)\n• Model evaluations, red-teaming & technical documentation" as L2 #D5F5E3;line:green;text:black
+
+  rectangle "LAYER 3 — OUTPUT / INFERENCE\nHEAVILY REGULATED\n• EU AI Act Art. 50(2) / Recital 133 (marking & provenance)\n• China CAC Art. 11 (AI-generated content labelling)\n• Output moderation, deepfake & CSAM takedowns" as L3 #D5F5E3;line:green;text:black
 }
-L1 -down-> L2 : Model Training
-L2 -down-> L3 : Model Inference
-L3 .down.> L4 : **REGULATORY DISCONNECT**\nTraditional guardrails examine prompts & outputs,\ncompletely bypassing the persistent vector storage layer!
+
+rectangle "LAYER 4 — PERSISTENT AGENT MEMORY\nCRITICAL GLOBAL REGULATORY VOID\n• Shared persistent conversation history / memory stores\n• Provenance, integrity & trust boundaries for stored state\n• Tool-call parameters derived from poisoned context" as L4 #FADBD8;line:red;text:black
+
+L1 -down-> L2 : model training
+L2 -down-> L3 : model inference
+L3 .down.> L4 : traditional prompt/output guardrails stop here
+
 note right of L4 #F9E79F
-  **THE BLIND SPOT (ElizaOS Vulnerability)**:
-  • ZERO binding statutory laws mandate cryptographic attestation of agent memory.
-  • ZERO statutory requirements for separating public chat from system state in vector DBs.
-  • Models pass output content checks while executing malicious tool calls.
+  **THE BLIND SPOT — ElizaOS memory injection**
+  Evidence status: research-demonstrated PoC
+  (arXiv:2503.16248; confirmed Sepolia testnet tx)
+  • No binding instrument requires cryptographic
+    attestation of persistent agent memory.
+  • No binding instrument sets input trust boundaries
+    for persistent conversation-history stores.
+  • Output/content checks pass while poisoned context
+    drives an otherwise valid tool call.
 end note
 @enduml
 ```

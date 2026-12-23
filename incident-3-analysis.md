@@ -195,6 +195,45 @@ The ElizaOS vulnerability demonstration reveals a **structural blind spot across
 |                                                                                                   |
 +---------------------------------------------------------------------------------------------------+
 ```
+
+### PlantUML view: the governance-stack disconnect
+
+```plantuml
+@startuml
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam roundCorner 8
+title Incident #3 — The AI Governance Stack Disconnect (Agent-Memory Blind Spot)
+
+package "Layers 1–3: Regulated scope" {
+  rectangle "LAYER 1 — TRAINING & FINE-TUNING DATA\nHEAVILY REGULATED\n• EU AI Act Art. 10 (data quality & governance)\n• China CAC Measures Art. 6 (training-data requirements)\n• India MeitY / DPDP / copyright & privacy regimes" as L1 #D5F5E3;line:green;text:black
+
+  rectangle "LAYER 2 — MODEL WEIGHTS & COMPUTE\nHEAVILY REGULATED\n• EU AI Act Arts. 51–55 (GPAI & systemic-risk obligations)\n• UK AISI Frontier AI Safety Commitments (voluntary)\n• Model evaluations, red-teaming & technical documentation" as L2 #D5F5E3;line:green;text:black
+
+  rectangle "LAYER 3 — OUTPUT / INFERENCE\nHEAVILY REGULATED\n• EU AI Act Art. 50(2) / Recital 133 (marking & provenance)\n• China CAC Art. 11 (AI-generated content labelling)\n• Output moderation, deepfake & CSAM takedowns" as L3 #D5F5E3;line:green;text:black
+}
+
+rectangle "LAYER 4 — PERSISTENT AGENT MEMORY\nCRITICAL GLOBAL REGULATORY VOID\n• Shared persistent conversation history / memory stores\n• Provenance, integrity & trust boundaries for stored state\n• Tool-call parameters derived from poisoned context" as L4 #FADBD8;line:red;text:black
+
+L1 -down-> L2 : model training
+L2 -down-> L3 : model inference
+L3 .down.> L4 : traditional prompt/output guardrails stop here
+
+note right of L4 #F9E79F
+  **THE BLIND SPOT — ElizaOS memory injection**
+  Evidence status: research-demonstrated PoC
+  (arXiv:2503.16248; confirmed Sepolia testnet tx)
+  • No binding instrument requires cryptographic
+    attestation of persistent agent memory.
+  • No binding instrument sets input trust boundaries
+    for persistent conversation-history stores.
+  • Output/content checks pass while poisoned context
+    drives an otherwise valid tool call.
+end note
+@enduml
+```
+
 ### Key Regulatory Takeaways
 1. **Current Frameworks Focus on the Wrong Boundary**:
    - The EU AI Act, China's CAC measures, and India's MeitY guidelines regulate **pre-training data** (Layer 1) and **output generation** (Layer 3).
