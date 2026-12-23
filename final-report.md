@@ -76,7 +76,7 @@ The method was therefore split into two horizons, each with its own rubric:
 - **Horizon 1 — Technical and operational.** Twelve dimensions: agentic autonomy bounding, pre-deployment safety testing, hardware and network containment, human oversight, multi-agent coordination, runtime telemetry, incident escalation, mandatory disclosure, red-teaming, frontier-tier obligations, research-environment governance, and enforcement. Scale 0 / 1 / 2 / 4; maximum 48.
 - **Horizon 2 — Normative and values.** Eight dimensions: dignity, fairness, transparency, environmental sustainability, cultural diversity, social justice, democratic participation, and interoperability with human-rights law. Scale 0 / 1 / 2; maximum 16.
 
-Each framework is assessed against the horizon it was written to operate in.
+Each framework is assessed against the horizon it was written to operate in. The Horizon-1 and Horizon-2 dimensions form **one fixed, incident-neutral master baseline**: they are scored once per framework and the same scorecard applies across all five incidents. Separately, each incident document contains an **incident-specific diagnostic matrix whose rows are only that incident's root causes** (the number of rows equals the number of RCAs and can vary by incident); those matrices are not pooled into the master baseline.
 
 ### 3.2 The enforceability cap
 
@@ -132,15 +132,15 @@ Summing the incident scorecards across all five incidents — 25 rated cells per
 
 | Framework | Prevention | Mitigation | 🟢 / 🟡 / 🟠 / 🔴 counts |
 |-----------|:----------:|:----------:|:------------------------:|
-| China CAC | 26.0 | 17.0 | 13 / 10 / 2 / 0 |
-| NIST AI RMF | 22.0 | 20.0 | 11 / 12 / 2 / 0 |
-| EU AI Act | 22.0 | 18.0 | 11 / 10 / 3 / 1 |
-| India MeitY | 10.0 | 25.0 | 5 / 12 / 7 / 1 |
+| EU AI Act | 22.0 | 17.5 | 11 / 9 / 4 / 1 |
+| NIST AI RMF | 18.0 | 23.0 | 9 / 14 / 2 / 0 |
+| China CAC | 16.0 | 21.5 | 8 / 11 / 5 / 1 |
+| India MeitY | 10.0 | 24.0 | 5 / 10 / 9 / 1 |
 | UK AISI | 6.0 | 21.5 | 3 / 7 / 11 / 4 |
-| OECD | 0.0 | 21.5 | 0 / 5 / 14 / 6 |
+| OECD | 0.0 | 22.5 | 0 / 5 / 15 / 5 |
 | UNESCO | 0.0 | 12.5 | 0 / 3 / 8 / 14 |
 
-Two patterns are visible. China, NIST, and the EU occupy the prevention quadrant: they write controls that stop incidents before harm occurs. India, the UK, and the OECD occupy the mitigation side: they reduce damage once an incident is under way. UNESCO records no prevention cells at all, which is not a criticism — an ethical charter was never meant to contain an intrusion — but it does locate the instrument precisely. The empty upper-right quadrant is the study's most direct visual statement: no framework in the set both prevents and mitigates across all five failure modes.
+Two patterns are visible. The EU, NIST and China have the strongest prevention scores: they write controls that can stop incidents before harm occurs. India leads on mitigation (24.0), followed by NIST (23.0), OECD (22.5), UK and China (21.5): these instruments reduce damage once an incident is under way. UNESCO records no prevention cells at all, which is not a criticism — an ethical charter was never meant to contain an intrusion — but it does locate the instrument precisely. The empty quadrant is the study's most direct visual statement: no framework in the set both prevents and mitigates across all five failure modes.
 
 ### 4.4 Reporting requirements
 
@@ -193,7 +193,7 @@ The practical consequence is that an agent's operational identity — its instru
 
 ### 5.4 The build-time toolchain
 
-Incident 4 was an ordinary software vulnerability — unauthenticated remote code execution at CVSS 9.8 — and it produced an instrument gap rather than a framework gap. Authentication, input validation, and patch management would have closed it. In the incident scoring, the EU AI Act leads at 33/48, largely on general security-management provisions rather than AI clauses.
+Incident 4 was an ordinary software vulnerability — unauthenticated remote code execution at CVSS 9.8 — and it produced an instrument gap rather than a framework gap. Authentication, input validation, and patch management would have closed it. In the incident-specific RCA matrix (Incident #4, Section 4), the EU AI Act, India MeitY and China CAC share the highest weighted score (7.5/10), largely on general security-management provisions rather than AI clauses.
 
 Two structural problems follow. The EU AI Act expressly excludes open-source components from scope under Article 2(12), and no instrument in the set governs the build-time orchestration toolchain at all. That layer holds credential gravity: API keys, cloud tokens, and repository access for everything assembled above it. Compromise the toolchain and the agent stack inherits the breach without being attacked directly. Supply-chain duties for AI development infrastructure currently fall between software-security regulation and AI governance, and neither claims them.
 
@@ -201,7 +201,7 @@ Two structural problems follow. The EU AI Act expressly excludes open-source com
 
 Incident 5 produced the study's clearest methodological finding. Clinical transcription was marketed as administrative documentation, so the system operated outside medical-device regulation while its output entered clinical decision-making. The harm occurred inside a sector that was already regulated; the AI component was classified out of the regime that would have tested it.
 
-Two consequences follow. The EU AI Act's score of 42/48 on this incident derives largely from Annex I, which imports the Medical Device Regulation, not from the AI chapter alone — a framework's effective reach depends on adjacent regimes it incorporates rather than drafts. Second, all seven scored instruments mandate human oversight, but a reviewer reading fluent text cannot detect fabrication: an invented diagnosis reads exactly like a transcribed one. The disconfirming signal sits outside the text being reviewed. Validation of generative output requires external signals by design, not additional reviewer attention.
+Two consequences follow. In the incident-specific RCA matrix (Incident #5, Section 4), the EU rates PREVENTS on four of five root causes partly because Annex I imports the Medical Device Regulation, not because of the AI chapter alone — a framework's effective reach depends on adjacent regimes it incorporates rather than drafts. Second, all seven scored instruments mandate human oversight, but a reviewer reading fluent text cannot detect fabrication: an invented diagnosis reads exactly like a transcribed one. The disconfirming signal sits outside the text being reviewed. Validation of generative output requires external signals by design, not additional reviewer attention.
 
 ### 5.6 Complementarity
 

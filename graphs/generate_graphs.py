@@ -57,7 +57,7 @@ INCIDENT_FILES = tuple(f"incident-{i}-analysis.md" for i in range(1, 6))
 
 # Sanity check supplied with the task brief (incident-1 published totals).
 EXPECTED_INCIDENT1 = {
-    "NIST": 9.0, "UK": 9.0, "China": 8.5, "ISO": 7.5,
+    "NIST": 9.0, "UK": 9.0, "China": 8.5,
     "EU": 6.5, "OECD": 4.5, "India": 4.0, "UNESCO": 2.5,
 }
 
@@ -157,8 +157,8 @@ def parse_incident1(text: str) -> tuple[dict[str, list[str]], dict[str, float]]:
         cells_by_fw[fw] = [e for e in emojis if e is not None]
         published[fw] = float(m.group(1))
 
-    if len(cells_by_fw) != 8:
-        raise ValueError(f"incident-1: expected 8 frameworks, got {len(cells_by_fw)}")
+    if len(cells_by_fw) != 7:
+        raise ValueError(f"incident-1: expected 7 frameworks, got {len(cells_by_fw)}")
     return cells_by_fw, published
 
 
@@ -431,7 +431,7 @@ def main() -> int:
 
         if fname == "incident-1-analysis.md":
             cells, published = parse_incident1(text)
-            matrix = {f"RCA-{i + 1}": {fw: cells[fw][i] for fw in SHORT_LABELS}
+            matrix = {f"RCA-{i + 1}": {fw: cells[fw][i] for fw in PLOT_LABELS}
                       for i in range(5)}
             computed = incident_totals(matrix)
             for fw, exp in published.items():
@@ -446,7 +446,7 @@ def main() -> int:
                         f"[error] incident-1 {fw}: published {published[fw]} "
                         f"!= brief's expected {exp}"
                     )
-            print(f"[ok] {fname}: 5 RCAs x 8 frameworks; all 8 published totals "
+            print(f"[ok] {fname}: 5 RCAs x 7 scored frameworks; all published totals "
                   f"match the extraction and the brief")
         else:
             matrix = parse_master_matrix(text)

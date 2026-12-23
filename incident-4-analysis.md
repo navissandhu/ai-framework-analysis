@@ -1,15 +1,14 @@
-# Deep Technical Post-Mortem, Dual-Horizon Scoring & Mitigation Mapping: Incident #4
+# Deep Technical Analysis, Master Baseline Reference & Incident-Specific Matrix: Incident #4
 
 **Incident Reference**: Incident #4 — Langflow Unauthenticated Remote Code Execution (CVE-2025-3248)
 **Timeline**: 2025 — public disclosure, patch release, and confirmed exploitation in the wild within days; botnet enrolment reported mid-2025
 **Target Systems**: Langflow open-source visual AI workflow platform → `/api/v1/validate/code` endpoint → Python `exec()` interpreter → host environment variables → downstream LLM/cloud accounts → Flodrix botnet
 **Core Failure Modes**: Missing authentication on a privileged endpoint, Unsafe code-evaluation primitive, Absent execution sandboxing, Credential sprawl with over-privileged keys, Downstream supply-chain infection
 
-> **Scoring conventions for this file**
-> 1. **Horizon 1** uses the revised rubric: `✅ 4 / 🟡 2 / 🟠 1 / ❌ 0`. **4 = legally binding or otherwise enforceable** (statute, binding regulatory direction, contract, or third-party certification that must be evidenced to retain the certificate). **2 = advisory only**, with no consequence for non-adoption. ISO/IEC 42001 therefore keeps its fours: a certified organisation must demonstrate each control.
-> 2. **Horizon 2** scores normative substance only (`2 / 1 / 0`) and deliberately does not reward technical specificity. Soft-law charters are not penalised for lacking patch SLAs.
-> 3. Every total in this file was recomputed from the matrix cells; distributions are stated so a reader can verify them by addition.
-> 4. **Scores are lens-specific.** The 12 dimensions here are selected for a supply-chain RCE. They are *not* comparable with the 12 dimensions used for Incidents #1–#3, and must not be pooled into a single ranking.
+> **Method note**
+> - **Master baseline:** the fixed 12-dimension technical and 8-dimension normative baseline in `revised-rubric-comparison.md` is used identically here and in every incident file; it is not customised for this incident (see Section 3).
+> - **Incident-specific matrix:** Section 4 has one row per root cause of Incident #4 (five rows). Its ratings are incident-specific and not comparable in aggregate with the master baseline or other incidents' RCA matrices.
+> - ISO/IEC 42001 is excluded from scoring because no lawful text is archived.
 
 ---
 
@@ -74,74 +73,27 @@ The strategic significance is that the payload was not the model. The attackers 
 
 ---
 
-## 3. Horizon 1: Technical & Operational Feature Matrix (Incident #4 Lens)
+## 3. Master Baseline (Fixed, Incident-Neutral)
 
-Each of the 8 frameworks is scored against the 12 engineering dimensions that determine whether a CVE of this class is prevented, contained, detected, remediated, or reported.
+The framework comparison baseline is defined once in `revised-rubric-comparison.md` and is **not customised for any incident**. Horizon 1 applies the same 12 technical dimensions to every framework: agentic autonomy bounding; pre-deployment safety testing; containment and sandboxing; human oversight; multi-agent coordination; runtime telemetry; incident escalation; mandatory disclosure; offensive cyber red-teaming; frontier-tier obligations; evaluation-environment governance; and enforcement. Horizon 2 applies the same 8 normative dimensions: human rights/dignity; fairness; transparency; environmental sustainability; cultural diversity; social justice; democratic participation; and human-rights-law interoperability. The baseline is evidence-checked in `evidence/clause-register.csv`; ISO/IEC 42001 is excluded because no lawful text is archived.
 
-| # | Dimension | NIST AI RMF / 600-1 | EU AI Act (2024/1689) | UNESCO (2021) | OECD (2024) | UK AISI | India MeitY (2025) | China CAC (2023) |
-|---|---|---|---|---|---|---|---|---|
-| **1** | **Secure-by-default configuration & exposure management** | 🟠 **1**<br>GOVERN 1.1 (general) | 🟡 **2**<br>Art. 15(1) | ❌ **0**<br>*None* | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Part 2.4 (secure design) | 🟡 **2**<br>Art. 17; CSL MLPS baselines |
-| **2** | **Vulnerability management & patch response** | 🟡 **2**<br>MEASURE 2.6, MANAGE 2.1 | ✅ **4**<br>Art. 15(5), Art. 17 | ❌ **0**<br>*None* | 🟠 **1**<br>Principle 1.4 | 🟠 **1**<br>Best-practice disclosure | 🟡 **2**<br>Part 2.4 (advisories) | 🟡 **2**<br>Art. 14 (rectify) |
-| **3** | **Secure development lifecycle for AI components** | 🟡 **2**<br>AI RMF lifecycle + SSDF | ✅ **4**<br>Art. 17(1)(b), Art. 9 | 🟠 **1**<br>"Safety and security" | 🟠 **1**<br>Principle 1.4(a) | 🟠 **1**<br>Red-teaming only | 🟡 **2**<br>Part 2.4 | 🟡 **2**<br>Art. 17 |
-| **4** | **Execution isolation for code evaluation** | 🟠 **1**<br>Containment guidance only | 🟡 **2**<br>Art. 15(4) | ❌ **0**<br>*None* | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Part 2.4 | 🟠 **1**<br>TC260 (recommended) |
-| **5** | **Secret, key & credential lifecycle management** | 🟠 **1**<br>Implicit in GOVERN | 🟠 **1**<br>No AI-specific clause | ❌ **0**<br>*None* | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Part 2.3 | 🟠 **1**<br>PIPL/DSL (data, not keys) |
-| **6** | **AI software supply chain & third-party components** | 🟡 **2**<br>GOVERN 6.1; 600-1 §2.12 | 🟡 **2**<br>Art. 25; excluded by Art. 2(12) | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Third-party discovery | 🟡 **2**<br>Part 2.3 (value chain) | 🟡 **2**<br>Art. 2, Art. 17 |
-| **7** | **Runtime egress control & lateral-movement containment** | 🟠 **1**<br>*None explicit* | 🟡 **2**<br>Art. 15(5) | ❌ **0**<br>*None* | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Part 2.4 | 🟡 **2**<br>CSL network security |
-| **8** | **Exploitation telemetry & security monitoring** | 🟡 **2**<br>MEASURE 2.4, MANAGE 2.2 | 🟡 **2**<br>Art. 12/19, Art. 72 | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Eval-time only | 🟡 **2**<br>CERT-In log retention | 🟡 **2**<br>Art. 14, Art. 19 |
-| **9** | **Operator advisories & coordinated disclosure** | 🟡 **2**<br>MANAGE 4.3, GV-2.1 | 🟡 **2**<br>Art. 20 | 🟠 **1**<br>"Transparency" | 🟠 **1**<br>Principle 1.3 | 🟡 **2**<br>Commitment VII | 🟡 **2**<br>CERT-In advisories | 🟡 **2**<br>Art. 10, Art. 13 |
-| **10** | **Post-market monitoring, patching duty & corrective action** | 🟡 **2**<br>MANAGE 2.1, MANAGE 4.1 | ✅ **4**<br>Art. 20, Art. 72 | ❌ **0**<br>*None* | 🟠 **1**<br>Principle 1.5 | 🟠 **1**<br>*None explicit* | 🟡 **2**<br>Part 2.6 | 🟡 **2**<br>Art. 14 |
-| **11** | **Mandatory regulatory exploit/incident reporting** | 🟠 **1**<br>Voluntary sharing | ✅ **4**<br>Art. 73, Art. 55(1)(c) | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>Commitment VII | ✅ **4**<br>CERT-In 6-hour direction | ✅ **4**<br>Art. 14 |
-| **12** | **Enforceability & value-chain liability** | 🟠 **1**<br>Voluntary | ✅ **4**<br>Art. 99–101, Art. 25 | ❌ **0**<br>Soft law | ❌ **0**<br>Soft law | 🟠 **1**<br>Pledges | 🟡 **2**<br>IT Act, DPDP, BNS | ✅ **4**<br>Art. 20; CSL |
+| Rank | Framework | Horizon 1 (max 48) | Horizon 2 (max 16) |
+|:---:|---|---:|---:|
+| 1 | EU AI Act (2024/1689) | **34 / 48** | **16 / 16** |
+| 2 | China CAC GenAI Regs (2023) | **32 / 48** | **15 / 16** |
+| 3 | UK AISI Commitments (2024) | **23 / 48** | **9 / 16** |
+| 4 | NIST AI RMF / AI 600-1 | **22 / 48** | **15 / 16** |
+| 5 | India MeitY Guidelines (2025) | **15 / 48** | **16 / 16** |
+| 6 | OECD AI Principles (2024) | **14 / 48** | **16 / 16** |
+| 7 | UNESCO Recommendation (2021) | **6 / 48** | **16 / 16** |
 
-### 3.1 Technical Horizon Scorecard (Max 48 — recomputed from the matrix above)
-
-| Rank | Framework | Score | % | Distribution (4s / 2s / 1s / 0s) | Why it lands here |
-|:---:|---|:---:|:---:|:---:|---|
-| **1=** | **EU AI Act** | **33 / 48** | 68.8% | 5 / 6 / 1 / 0 | Only regime whose binding text speaks directly to *"resilience against ... exploiting system vulnerabilities"*, corrective action and incident reporting — but it binds high-risk systems, not middleware |
-| **3** | **China CAC** | **26 / 48** | 54.2% | 2 / 8 / 2 / 0 | Binding security assessment, immediate-halt duty and inspection powers; no patch-SLA or secret-management specificity |
-| **4** | **India MeitY** | **22 / 48** | 45.8% | 1 / 7 / 4 / 0 | Weak AI-specific text, but the CERT-In 6-hour direction is the hardest reporting clock in the set |
-| **5** | **NIST AI RMF / 600-1** | **18 / 48** | 37.5% | 0 / 6 / 6 / 0 | Strong governance and supply-chain language, entirely voluntary; the operational security content lives in SSDF, outside this framework |
-| **6** | **UK AISI** | **9 / 48** | 18.8% | 0 / 1 / 7 / 4 | Scoped to frontier model evaluation; a workflow builder is out of remit |
-| **7** | **OECD AI Principles** | **4 / 48** | 8.3% | 0 / 0 / 4 / 8 | Principle 1.4 gestures at security; no operational content, correctly capped |
-| **8** | **UNESCO** | **2 / 48** | 4.2% | 0 / 0 / 2 / 10 | One highly on-point sentence ("vulnerabilities to attack"), zero implementable controls |
-
-**Why the ranking inverts the usual order.** Incidents #1–#3 reward frontier-model governance, and China/NIST/UK lead. Incident #4 is an **ordinary software-security failure inside AI-adjacent middleware**, so the frameworks that win are the ones with enforceable operational and reporting duties — and the model-centric frameworks fall away. The EU's joint first place is narrower than it looks: Art. 15 and 17 apply to *high-risk AI systems*, and a workflow builder is not one. ISO reaches the same total through a different route: generic but auditable process controls rather than AI-specific ones.
+These master scores are identical in every incident document and are **not** re-derived from incident root causes. The incident-specific diagnostic matrix in Section 4 answers a different question: how each framework's provisions map to this incident's 5 root causes. Its rows are **only the RCAs of Incident #4** (5 rows), a different incident may have a different number of RCA rows, and its ratings are **not comparable in aggregate** with the master baseline or with another incident's diagnostic matrix.
 
 ---
+## 4. Incident-Specific Diagnostic Matrix (5 RCA Rows)
 
-## 4. Horizon 2: Substantive Normative & Value Feature Matrix (Incident #4 Context)
+This matrix has **one row per root cause of Incident #4** (five rows). It measures clause coverage of this incident's failure chain only and is **not** the fixed master baseline.
 
-A CVE-driven breach raises different normative questions from a memory-poisoning attack: who owed a duty of care to third parties who never chose the software, how is accountability allocated when the vulnerable component was free and the credentials were the victim's, and does the open-source commons deserve protection as infrastructure?
-
-| # | Normative dimension | NIST | EU AI Act | UNESCO | OECD | UK AISI | India | China |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **1** | **Security as a duty of care / human-rights enabler** | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | ✅ 2 |
-| **2** | **Protection of economic interests & downstream assets** | 🟠 1 | ✅ 2 | 🟠 1 | 🟠 1 | 🟠 1 | ✅ 2 | ✅ 2 |
-| **3** | **Accountability allocation across the value chain** | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | 🟠 1 | ✅ 2 | 🟠 1 |
-| **4** | **Transparency & coordinated vulnerability disclosure** | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 |
-| **5** | **Open-source commons stewardship & public good** | 🟠 1 | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | 🟠 1 |
-| **6** | **Consumer/user protection and redress** | 🟠 1 | ✅ 2 | 🟠 1 | 🟠 1 | ❌ 0 | ✅ 2 | 🟠 1 |
-| **7** | **Ecosystem / systemic-harm prevention (botnet externality)** | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | 🟠 1 | ✅ 2 | ✅ 2 |
-| **8** | **Interoperability with existing cyber and civil law** | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | 🟠 1 | ✅ 2 | ✅ 2 |
-| | **Total (max 16)** | **13** | **16** | **12** | **14** | **8** | **16** | **12** |
-
-### 4.1 Normative Horizon Scorecard (Max 16)
-
-| Rank | Framework | Score | % | Distribution (2s / 1s / 0s) | Normative posture |
-|:---:|---|:---:|:---:|:---:|---|---|
-| **1** | **EU AI Act** | **16 / 16** | 100.0% | 8 / 0 / 0 | Codifies security, property, redress and value-chain duties as market-access conditions |
-| **1** | **India MeitY** | **16 / 16** | 100.0% | 8 / 0 / 0 | Explicitly maps AI harms onto DPDP, IT Act, BNS and consumer law; strongest redress framing |
-| **3** | **OECD** | **14 / 16** | 87.5% | 6 / 2 / 0 | Security, accountability, openness and inclusive growth all present as pillars |
-| **4** | **NIST** | **13 / 16** | 81.2% | 5 / 3 / 0 | Strong rights and accountability framing; treats asset loss and commons as risk, not value |
-| **5** | **UNESCO** | **12 / 16** | 75.0% | 4 / 4 / 0 | Security and open science are pillars; no property, redress or supply-chain doctrine |
-| **5** | **China CAC** | **12 / 16** | 75.0% | 4 / 4 / 0 | Strong on order, property and ecosystem stability; thin on disclosure and plural accountability |
-| **8** | **UK AISI** | **8 / 16** | 50.0% | 1 / 6 / 1 | Catastrophic-risk framing leaves consumer redress and open-source stewardship outside scope |
-
-**Normative reading.** Unlike Incident #3 — where memory integrity split the field — Incident #4 sits inside normative consensus: every instrument believes the software should have been secure. The disagreement is entirely about **who owes the duty and to whom**, which is why the binding, value-chain-explicit instruments (EU, India) reach the top and the frontier-safety instrument (UK AISI) reaches the bottom. The tension this exposes is structural, not ethical: **the victim's own credentials are what made the breach valuable, and no framework assigns a duty of key hygiene.**
-
----
-
-## 5. Granular Root Cause Mitigation Mapping
 
 | Root Cause | NIST | EU AI Act | UNESCO | OECD | UK AISI | India | China |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -225,7 +177,7 @@ A CVE-driven breach raises different normative questions from a memory-poisoning
 
 ---
 
-## 6. The Build-Time Supply Chain Blind Spot
+## 5. The Build-Time Supply Chain Blind Spot
 
 Incident #1 exposed a gap in *runtime containment*. Incident #3 exposed a gap in *agent memory*. Incident #4 exposes a third, structurally different gap: **the toolchain that builds AI systems is not governed by AI law at all.**
 
@@ -234,7 +186,7 @@ Incident #1 exposed a gap in *runtime containment*. Incident #3 exposed a gap in
    GPAI obligations, systemic-risk evals, compute thresholds (EU Art. 51-55; UK AISI; China Art. 17)
 
 [ LAYER 2: DEPLOYED AI SYSTEM ]    ==> REGULATED IF HIGH-RISK
-   Risk management, QMS, logging, human oversight, incident reporting (EU Art. 9-27; ISO 42001)
+   Risk management, QMS, logging, human oversight, incident reporting (EU Art. 9-27)
 
 [ LAYER 3: AGENT RUNTIME & MEMORY ] ==> LARGELY UNREGULATED   (Incident #3)
 
@@ -257,13 +209,12 @@ Three findings follow.
 
 ---
 
-## 7. What Incident #4 Adds to the Series
+## 6. What Incident #4 Adds to the Series
 
 | | Incident #1 | Incident #3 | Incident #4 |
 |---|---|---|---|
 | Failure locus | Runtime containment of agents | Agent memory / context | Build-time toolchain |
 | Regulatory status | Grey zone (R&D exemption) | Void | Excluded (OSS exemption) |
-| Best-performing framework | NIST / UK AISI / China | China / NIST / ISO | EU / ISO / India |
 | Nature of the gap | **Framework gap** — no multi-agent concept | **Framework gap** — no memory concept | **Instrument gap** — wrong body of law entirely |
 | Correct remedy | New agentic-control standards | New memory-integrity standards | Apply existing cyber law to AI tooling |
 
@@ -271,18 +222,10 @@ The series therefore has a clean progression: two genuine regulatory blind spots
 
 ---
 
-## 8. Citation & Verification Status
+## 7. Citation & Verification Status
 
-| Source | Status in this analysis |
-|---|---|
-| **EU AI Act** | Art. 15, 17, 19, 25 quoted from the AI Act Explorer (OJ text); Art. 2(12), 20, 55, 72, 73, 99–101 paraphrased. Official PDF not retrievable (WAF); see `F2_EU_AI_Act_2024_1689_extracts.md`. **Art. 15/17 applicability is limited to high-risk systems** — the main caveat on the EU score. |
-| **NIST AI RMF / 600-1** | Function/subcategory level only (GOVERN, MAP, MEASURE, MANAGE, and 600-1 §2.9/§2.12). Action-level IDs (e.g. `GV-6.1-00x`) are deliberately **not** cited, because the 600-1 PDF in this folder has not been text-extracted and earlier files in the project cite IDs that may not exist. |
-| **UNESCO** | Principle **names** per the official UNESCO summary; numbering is contested (see `F3_UNESCO_AI_Ethics_2021.md`). |
-| **OECD** | Principles 1.1–1.5 per the official OECD listing, with **corrected numbering** (1.3 = transparency, **1.4 = robustness, security and safety**). All project files were retro-fixed to 1.4(a)/(b) on 25 Oct 2026. |
-| **UK AISI** | Commitments I–VIII verbatim from the GOV.UK record in this folder (`F6`). |
-| **India MeitY** | Part 2.3/2.4/2.6 references at section level only; page numbers used in earlier files were **not** re-verified. CERT-In 6-hour direction cited as a legal instrument, not as a MeitY AI guideline provision. |
-| **China CAC** | Articles 2, 4, 6, 10, 13, 14, 17, 19, 20 verified against `F8` in this folder. CSL/MLPS references are contextual and not quoted. |
+Clause citations in this analysis were checked against the archived full texts in `evidence/text/`; see `evidence/clause-register.md` and `evidence/verification-report.md` for status, quotes and locators. ISO/IEC 42001 is excluded from scoring because its text is paywalled and not archived.
 
-**Two further verification tasks before publication**
+**Fact-verification tasks before publication**
 1. Confirm the patch version and disclosure date directly from the Langflow security advisory / GitHub Security Advisory, and confirm the CISA KEV listing if cited externally.
-2. **ISO treatment is now settled**: certification counts as enforceable, so ISO scores 4 where a certifiable control directly addresses the dimension. `revised-rubric-comparison.md` (30/48) and this file (33/48) apply that rule; `incident-3-analysis.md` already used 4s and is consistent. Remaining work is citation verification against a licensed copy of the standard.
+2. Note that the master Horizon-1/Horizon-2 baseline is identical for every incident; any incident-specific conclusion in this file rests on the five-row RCA matrix in Section 4.

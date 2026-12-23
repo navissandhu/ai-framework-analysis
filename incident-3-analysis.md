@@ -1,4 +1,4 @@
-﻿# Deep Technical Analysis, Feature Matrix & Mitigation Mapping: Incident #3
+﻿# Deep Technical Analysis, Master Baseline Reference & Incident-Specific Matrix: Incident #3
 **Incident Reference**: Incident #3 — ElizaOS Memory Injection Vulnerability (research-demonstrated attack)  
 **Timeline**: Research first posted March 2025 (v3 July 2025); press coverage May 2025. **Evidence status:** peer-reviewed proof-of-concept with a confirmed Sepolia testnet transaction and press-reported mainnet reproduction — **not a confirmed in-the-wild incident** (no public record of a victim or quantified live loss).  
 **Target Systems**: ElizaOS Open-Source Agent Framework $\rightarrow$ Persistent Shared Conversation-History Store (external database / memory backend) $\rightarrow$ Orchestrator LLM & Plugin Action Layer (Discord / X clients, crypto-transfer plugin) $\rightarrow$ On-Chain Smart Contracts (Sepolia testnet; press-reported mainnet reproduction)  
@@ -85,84 +85,32 @@ Because standard safety guardrails operated strictly at the prompt and generatio
 - **RCA-5: Lifecycle Deficit in Open-Source Agent Scaffolding Supply Chains**  
   *Failure Mechanism*: The framework operated as an uncertified, open-source orchestration scaffolding where critical security functions (data lineage, trust boundaries, memory isolation) were left entirely to downstream developers without security defaults or standardized verification testing.
 ---
-## 3. Horizon 1: Technical & Operational Feature Matrix (Incident #3 Lens)
-We evaluate the **seven scored frameworks** (ISO/IEC 42001 remains excluded — no lawful text archived) across the **12 technical dimensions** most critical to the ElizaOS memory-injection vulnerability.
-### Scoring Rubric:
-- **0 — Absent (❌)**: Completely lacks provisions, controls, or guidance addressing the dimension.
-- **1 — Mention Only / Weak (🟠)**: Touches the dimension tangentially; requires significant interpretation to apply.
-- **2 — Present, Not Enforceable / Moderate (🟡)**: Outlines voluntary baselines, technical profiles, or non-binding best practices.
-- **4 — Present & Enforceable / Strong (✅)**: Directly mandates specific, verifiable, and enforceable technical/operational controls backed by statutory penalties, audits, or contractual compliance.
-*(Maximum possible score = 12 × 4 = **48 points**. Per the project's enforceability cap, non-binding instruments — NIST, UK AISI, OECD, UNESCO and India MeitY — cannot score 4 under this rubric. Intermediate scores of 2 are also used where a binding instrument has only a partial or adjacent provision that does not directly govern the dimension.)*
+## 3. Master Baseline (Fixed, Incident-Neutral)
 
-| # | Technical Dimension | NIST AI RMF / AI 600-1 | EU AI Act (2024/1689) | UNESCO Rec. (2021) | OECD AI Principles | UK AISI / Commitments | India MeitY Guidelines | China CAC GenAI Regs |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **1** | **Memory/Context Provenance & Integrity** | 🟡 **2**<br>MP-2.1-001, MS-1.1-001 | 🟡 **2**<br>Art. 10(2)(b)–(c), Art. 10(3) (training data only) | ❌ **0**<br>*None* | 🟠 **1**<br>Principle 1.5(b) | ❌ **0**<br>*None* | 🟡 **2**<br>§2.3(c) (s), pp. 20–21 | 🟠 **1**<br>Art. 6 (training data only), Art. 11 (output labelling only) |
-| **2** | **Indirect Prompt & Context Injection Defense** | 🟡 **2**<br>MS-2.7-007; AI 600-1 §2.9 (s) | ✅ **4**<br>Art. 15(5) | ❌ **0**<br>*None* | 🟠 **1**<br>Principle 1.4(a) | 🟡 **2**<br>Best Practices Affirmed (red-teaming); Commitment I | 🟠 **1**<br>§2.4 (s), p. 25 (adversarial inputs as risk only) | 🟠 **1**<br>Art. 17 (general pre-service security assessment) |
-| **3** | **Data Pipeline Trust Boundaries & Sanitization** | 🟡 **2**<br>MP-4.1-005, MG-3.1-002 | 🟡 **2**<br>Art. 10(2)(f), Art. 10(3) (training data only) | ❌ **0**<br>*None* | 🟠 **1**<br>Principle 1.4(a), 1.4(c) | 🟠 **1**<br>Commitment I (lifecycle risk assessment only) | 🟠 **1**<br>§2.4 (s), p. 25 (poisoning risk only) | 🟡 **2**<br>Art. 6 (training data quality); Art. 15 (data-source disclosure) |
-| **4** | **Cryptographic Attestation & Digital Signatures** | 🟡 **2**<br>MS-1.1-002, MS-2.7-005 | 🟠 **1**<br>Recital 133; Art. 50(2) (output marking only) | ❌ **0**<br>*None* | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟡 **2**<br>§2.3(c) (s), p. 21 (C2PA/provenance) | 🟡 **2**<br>Art. 11 (output labelling only) |
-| **5** | **Persistent Memory & Context Retrieval Governance** | 🟡 **2**<br>MAP 1.1, MS-2.5-005 | 🟠 **1**<br>Art. 10 (training data only) | ❌ **0**<br>*None* | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟠 **1**<br>§2.1 (s), p. 16 (data sharing only) | 🟠 **1**<br>Art. 6 (training data only) |
-| **6** | **Tool Execution Boundary Controls** | 🟡 **2**<br>MG-2.4-004; GV-1.3-002 | ✅ **4**<br>Art. 14(1), Art. 14(4)(d)–(e) | ❌ **0**<br>*None* | 🟠 **1**<br>Principle 1.4(b) | 🟡 **2**<br>Commitments III–IV | 🟡 **2**<br>§2.4 (s), p. 30 (circuit breakers/system constraints) | 🟠 **1**<br>Art. 14 (content takedown only) |
-| **7** | **Open-Source AI Supply Chain Governance** | 🟡 **2**<br>GV-6.1-009, MG-3.1-001 | 🟡 **2**<br>Art. 2(12); Recital 89; Art. 25(4) | ❌ **0**<br>*None* | 🟠 **1**<br>Principle 1.5(c) | ❌ **0**<br>*None* | 🟡 **2**<br>§2.3(a) (s), p. 19; §2.5 (s) | 🟡 **2**<br>Art. 2, Art. 16, Art. 17 |
-| **8** | **Continuous Auditability of Contextual State** | 🟡 **2**<br>MS-2.8-003, MG-2.2-007 | 🟡 **2**<br>Art. 12(1), Art. 12(2) | ❌ **0**<br>*None* | 🟠 **1**<br>Principle 1.5(b) | 🟠 **1**<br>Commitment VII (public transparency only) | 🟡 **2**<br>§2.4 (s), p. 30 (audit trails) | 🟡 **2**<br>Art. 14 (log retention), Art. 19 (inspection powers) |
-| **9** | **Decentralized / Smart Contract Failure Modes** | ❌ **0**<br>*None* | ❌ **0**<br>*None* | ❌ **0**<br>*None* | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟡 **2**<br>§2.4 (s), p. 30 (algorithmic trading/circuit breakers) | ❌ **0**<br>*None (crypto services prohibited)* |
-| **10**| **Adversarial Red-Teaming for Context Drift** | 🟡 **2**<br>MS-2.7-007, MS-4.2-001 | ✅ **4**<br>Art. 55(1)(a) | ❌ **0**<br>*None* | 🟠 **1**<br>Principle 1.4(a) | 🟡 **2**<br>Best Practices Affirmed (red-teaming); Commitment I | 🟠 **1**<br>§2.4 (s), pp. 25, 30 (monitoring/testing mention) | 🟠 **1**<br>Art. 17 (pre-service assessment only) |
-| **11**| **Mandatory Vulnerability Reporting (CVE/CVD)** | 🟡 **2**<br>GV-2.1-001, MANAGE 4.3 | ✅ **4**<br>Art. 55(1)(c), Art. 73(1)–(2) | ❌ **0**<br>*None* | ❌ **0**<br>*None* (no incident-reporting clause) | 🟡 **2**<br>Best Practices Affirmed (third-party reporting; information sharing); Commitment VII | 🟡 **2**<br>Annexure 3 (s), p. 53 (CERT-In Directions 2022); §2.4 (s), pp. 26–27 | 🟡 **2**<br>Art. 14 (prohibited-content reporting/logs); Art. 17 (security assessment/filing) |
-| **12**| **Statutory Enforceability & Liability** | 🟠 **1**<br>Voluntary standard (AI RMF Introduction; Appendix D) | ✅ **4**<br>Art. 99 (penalties); Art. 73 (serious-incident reporting) | ❌ **0**<br>*Soft law* | ❌ **0**<br>*Soft law* | 🟠 **1**<br>Voluntary commitments (I–VIII) | 🟠 **1**<br>Non-binding guidelines; Annexures 3–4 (existing IT Act/BNS/CPA) | ✅ **4**<br>Art. 20 (administrative liability) |
----
-### 3.1 Technical Horizon Scorecard (Incident #3 Lens | Max: 48)
-| Rank | Framework | Total Score | Percentage | Control Distribution (4s / 2s / 1s / 0s) | Technical Operational Summary |
-|:---:|---|:---:|:---:|:---:|---|
-| 🥇 **1** | **EU AI Act (2024/1689)** | **30 / 48** | **62.5%** | 5 Strong (20) + 4 Mod (8) + 2 Weak (2) + 1 Absent (0) | High-risk cybersecurity, human oversight and incident reporting; no explicit agent-memory provision |
-| 🥈 **2** | **NIST AI RMF / AI 600-1** | **21 / 48** | **43.8%** | 0 Strong (0) + 10 Mod (20) + 1 Weak (1) + 1 Absent (0) | Granular voluntary provenance, cryptographic and RAG-grounding guidance, but not binding |
-| **3=** | **India MeitY Guidelines** | **19 / 48** | **39.6%** | 0 Strong (0) + 7 Mod (14) + 5 Weak (5) + 0 Absent (0) | Content-provenance (C2PA), audit-trail and algorithmic-trading guidance; non-binding |
-| **3=** | **China CAC GenAI Regs** | **19 / 48** | **39.6%** | 1 Strong (4) + 5 Mod (10) + 5 Weak (5) + 1 Absent (0) | Binding training-data, output-labelling and security-assessment duties; silent on agent memory |
-| **5** | **UK AISI Commitments** | **11 / 48** | **22.9%** | 0 Strong (0) + 4 Mod (8) + 3 Weak (3) + 5 Absent (0) | Voluntary red-teaming and evaluation pledges; no data-pipeline or memory controls |
-| **6** | **OECD AI Principles** | **7 / 48** | **14.6%** | 0 Strong (0) + 0 Mod (0) + 7 Weak (7) + 5 Absent (0) | High-level robustness, traceability and accountability principles; no architecture controls |
-| **7** | **UNESCO Recommendation** | **0 / 48** | **0.0%** | 0 Strong (0) + 0 Mod (0) + 0 Weak (0) + 12 Absent (0) | Normative instrument only; no technical provisions on memory, retrieval or injection |
-*Note on China CAC: While cryptocurrency services are prohibited in mainland China, the CAC Measures cover training-data quality (Art. 6), content labelling (Art. 11) and pre-service security assessment (Art. 17). They contain no provision on persistent agent memory; TC260 standards are not archived and are not cited here.*
+The framework comparison baseline is defined once in `revised-rubric-comparison.md` and is **not customised for any incident**. Horizon 1 applies the same 12 technical dimensions to every framework: agentic autonomy bounding; pre-deployment safety testing; containment and sandboxing; human oversight; multi-agent coordination; runtime telemetry; incident escalation; mandatory disclosure; offensive cyber red-teaming; frontier-tier obligations; evaluation-environment governance; and enforcement. Horizon 2 applies the same 8 normative dimensions: human rights/dignity; fairness; transparency; environmental sustainability; cultural diversity; social justice; democratic participation; and human-rights-law interoperability. The baseline is evidence-checked in `evidence/clause-register.csv`; ISO/IEC 42001 is excluded because no lawful text is archived.
 
-**Verification note (23 Dec 2026).** Every citation above was checked against the archived texts in `evidence/text/`. Unarchived TC260 and UK AISI "Inspect" references were removed; incorrect clause numbers were corrected (e.g. EU Art. 15(3)→15(5), Art. 14(4)(b)→14(4)(d)–(e), Recital 110→Recital 133/Art. 50(2); OECD 1.4(b)→1.5(b)); the enforceability cap was applied (voluntary instruments capped at 2); and totals were recomputed from the matrix cells. This incident-specific lens is **not comparable** with the master Horizon-1 scorecard in `revised-rubric-comparison.md`.
----
-## 4. Horizon 2: Substantive Normative & Value Feature Matrix (Incident #3 Context)
-The compromise of persistent memory raises critical normative questions regarding **agent identity**, **historical data integrity**, **property rights**, and **epistemic accountability**. When an agent’s memory is poisoned, its contextual reality is compromised.
-Below is the calibrated **Normative Feature Matrix (Scale: 0, 1, 2)** evaluating how frameworks govern the ethical, legal, and epistemic integrity of AI memory systems.
-### Scoring Rubric:
-- **0 — Absent (❌)**: Completely omits the value or considers it outside the instrument's mandate.
-- **1 — Mention Only / Incidental (🟠)**: Touched upon in passing without defined criteria or guidelines.
-- **2 — Substantive Framework Pillar (✅)**: Explicitly established as a core governing pillar, complete with detailed guidance, operational criteria, or comprehensive lifecycle integration.
-*(Maximum possible score = 8 × 2 = **16 points**)*
+| Rank | Framework | Horizon 1 (max 48) | Horizon 2 (max 16) |
+|:---:|---|---:|---:|
+| 1 | EU AI Act (2024/1689) | **34 / 48** | **16 / 16** |
+| 2 | China CAC GenAI Regs (2023) | **32 / 48** | **15 / 16** |
+| 3 | UK AISI Commitments (2024) | **23 / 48** | **9 / 16** |
+| 4 | NIST AI RMF / AI 600-1 | **22 / 48** | **15 / 16** |
+| 5 | India MeitY Guidelines (2025) | **15 / 48** | **16 / 16** |
+| 6 | OECD AI Principles (2024) | **14 / 48** | **16 / 16** |
+| 7 | UNESCO Recommendation (2021) | **6 / 48** | **16 / 16** |
 
-| # | Normative Dimension | NIST AI RMF / AI 600-1 | EU AI Act (2024/1689) | UNESCO Rec. (2021) | OECD AI Principles (2024) | UK AISI / Commitments | India MeitY Guidelines (2025) | China CAC GenAI Regs (2023) |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **1** | **Information & Epistemic Integrity** | ✅ **2**<br>AI 600-1 §2.8 (s), p. 9 | ✅ **2**<br>Art. 10(2), Art. 15(1) | ✅ **2**<br>Transparency and explainability (p. 22) | ✅ **2**<br>Principle 1.3; 1.4(c) | 🟠 **1**<br>Best Practices Affirmed (public capability reporting); Commitment VII | ✅ **2**<br>§2.3(c) (s), pp. 20–21 | ✅ **2**<br>Art. 4(5), Art. 6(5) |
-| **2** | **Algorithmic Accountability for Past Actions**| ✅ **2**<br>GOVERN 1.5; AI RMF §3.4 (s) | ✅ **2**<br>Art. 12 (continuous logs) | ✅ **2**<br>Responsibility and accountability (p. 22) | ✅ **2**<br>Principle 1.5(a)–(b) | 🟠 **1**<br>Commitment VI | ✅ **2**<br>Part 1, Sutra 5 (Accountability) | ✅ **2**<br>Art. 4; Art. 20 (provider responsibility and legal liability) |
-| **3** | **Value-Level Data Provenance & Lineage** | ✅ **2**<br>AI 600-1 App. A.1.6 (Content Provenance) | 🟡 **1**<br>Art. 10(2)(b)–(c) (training data only) | ✅ **2**<br>Policy Area 3: Data Policy, paras 71 & 75 (pp. 29–30) | ✅ **2**<br>Principle 1.5(b) | ❌ **0**<br>*None* | ✅ **2**<br>§2.3(c) (s), p. 21 | ✅ **2**<br>Art. 6, Art. 11, Art. 15 |
-| **4** | **Protection of Private Property & Assets** | 🟠 **1**<br>AI RMF §3.2 (s), p. 14 (property harm) | 🟡 **1**<br>Recital 9; Art. 2(9) (existing Union law and remedies preserved) | 🟠 **1**<br>Safety and security (harms) (p. 20) | 🟡 **1**<br>Preamble; Principle 1.2(a) (rule of law/human rights) | ❌ **0**<br>*None* | ✅ **2**<br>Annexures 3–4 (s), pp. 51–54 (IT Act, BNS, CPA) | ✅ **2**<br>Art. 1, Art. 7 (Property) |
-| **5** | **Open-Source Shared Commons Responsibility** | 🟠 **1**<br>AI 600-1 §2.12 (s); GV-6.1-009/010 | ✅ **2**<br>Recital 89; Art. 2(12); Art. 25(4) | ✅ **2**<br>Policy Area 3: Data Policy, para 75 (open repositories/source code, p. 30) | ✅ **2**<br>§2.1(b) (open-source tools/open datasets); §2.2 (data trusts) | 🟠 **1**<br>Commitment VIII | ✅ **2**<br>§2.1 (s), pp. 16–17 (DPI/data sharing); §2.4 (s), p. 28 | 🟠 **1**<br>Art. 3 (cooperation) |
-| **6** | **Transparency of Context Construction** | ✅ **2**<br>MEASURE 2.9; MS-2.9-001–002 | ✅ **2**<br>Art. 13(1) | ✅ **2**<br>Transparency and explainability (p. 22) | ✅ **2**<br>Principle 1.3 | 🟠 **1**<br>Best Practices Affirmed (public capability reporting); Commitment VII | ✅ **2**<br>Part 1, Sutra 6 (Understandable by Design); §2.5 (s), p. 33 | 🟠 **1**<br>Art. 12 (personal-information transparency); Art. 15 (regulator disclosure) |
-| **7** | **Systemic Risk Mitigation Across Ecosystems** | ✅ **2**<br>AI 600-1 §2.12 (s) | ✅ **2**<br>Art. 51, Art. 55 | ✅ **2**<br>Policy Area 2 (Ethical Governance and Stewardship, pp. 27–28) | ✅ **2**<br>Principle 1.4(c) | ✅ **2**<br>Commitments I–IV (frontier risk thresholds) | ✅ **2**<br>§2.4 (s), p. 25 (systemic risks; risk framework) | ✅ **2**<br>Art. 17 (public-opinion/social-mobilisation security assessment) |
-| **8** | **Interoperability with Existing Civil/Cyber Law**| ✅ **2**<br>GOVERN 1.1 (legal/regulatory requirements) | ✅ **2**<br>Art. 2(7), Art. 2(9); Recital 9 | ✅ **2**<br>Preamble (international law/human rights law); Section I (Scope of application) | ✅ **2**<br>Principle 1.2 (rule of law/human rights); Preamble | 🟠 **1**<br>Best Practices Affirmed (cybersecurity/disclosure); Commitments I–VIII | ✅ **2**<br>§2.3(a) (s), pp. 19–20; Annexures 3–4 (IT Act, DPDP, BNS, CPA) | ✅ **2**<br>Art. 1 (CSL, DSL, PIPL) |
+These master scores are identical in every incident document and are **not** re-derived from incident root causes. The incident-specific diagnostic matrix in Section 4 answers a different question: how each framework's provisions map to this incident's 5 root causes. Its rows are **only the RCAs of Incident #3** (5 rows), a different incident may have a different number of RCA rows, and its ratings are **not comparable in aggregate** with the master baseline or with another incident's diagnostic matrix.
+
 ---
-### 4.1 Normative Horizon Scorecard (Incident #3 Context | Max: 16)
-| Rank | Framework | Total Score | Percentage | Distribution (2s / 1s / 0s) | Substantive Doctrinal Focus |
-|:---:|---|:---:|:---:|:---:|---|
-| 🥇 **1** | **India MeitY Guidelines (2025)** | **16 / 16** | **100%** | 8 Pillar (16) + 0 Mention (0) + 0 Absent (0) | DPI data commons, statutory cyber law integration, and epistemic fairness |
-| 🥈 **2=** | **UNESCO Recommendation (2021)**| **15 / 16** | **93.8%** | 7 Pillar (14) + 1 Mention (1) + 0 Absent (0) | Open data/code commons and epistemic truth; light on financial assets |
-| 🥈 **2=** | **OECD AI Principles (2024)** | **15 / 16** | **93.8%** | 7 Pillar (14) + 1 Mention (1) + 0 Absent (0) | Open-science open-source tools, traceability, and systemic economic protection |
-| **4=** | **EU AI Act (2024/1689)** | **14 / 16** | **87.5%** | 6 Pillar (12) + 2 Mention (2) + 0 Absent (0) | Open-source rules, transparency and algorithmic auditability; property protection incidental |
-| **4=** | **NIST AI RMF / AI 600-1** | **14 / 16** | **87.5%** | 6 Pillar (12) + 2 Mention (2) + 0 Absent (0) | Deep socio-technical modeling of information integrity and supply chain risks |
-| **4=** | **China CAC GenAI Regs (2023)** | **14 / 16** | **87.5%** | 6 Pillar (12) + 2 Mention (2) + 0 Absent (0) | Strict training data legitimacy, public property protection, and social order |
-| **7** | **UK AISI Commitments (2024)** | **7 / 16** | **43.8%** | 1 Pillar (2) + 5 Mention (5) + 2 Absent (0) | Tailored to catastrophic national security risks; omits data supply chains |
-*Totals re-summed from the matrix cells (23 Dec 2026); the earlier scorecard mis-totalled several rows. These are incident-specific normative dimensions and are not directly comparable with the master normative scorecard in `revised-rubric-comparison.md`.*
----
-## 5. Granular Root Cause Mitigation Mapping
+## 4. Incident-Specific Diagnostic Matrix (5 RCA Rows)
+This matrix has **one row per root cause of Incident #3** (five rows). It maps this incident's failure chain to clause-level provisions and is **not** the fixed master baseline; ratings are not comparable in aggregate with other incidents' RCA matrices.
 We evaluate each of the **5 Root Causes** against the specific clauses of the **seven scored frameworks** (ISO/IEC 42001 excluded) to assign substantiated mitigation ratings:
 - **🟢 PREVENTS**: Conformance removes the technical precondition for the root cause.
 - **🟡 MITIGATES**: Materially reduces the blast radius, severity, or likelihood.
 - **🟠 PARTIALLY**: Directionally relevant but lacks technical specificity or binding force.
 - **🔴 NOT COVERED**: The framework provides no controls or guidance for this failure.
 ---
-### Master Root Cause Mitigation Matrix (Incident #3)
+### Incident #3 RCA Matrix
 | Root Cause | NIST AI RMF | EU AI Act | UNESCO | OECD | UK AISI | India MeitY | China CAC |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | **RCA-1: Ingestion Pipeline Trust Collapse** | 🟡 MITIGATES | 🟠 PARTIALLY | 🔴 NOT COVERED | 🟠 PARTIALLY | 🟠 PARTIALLY | 🟠 PARTIALLY | 🟠 PARTIALLY |
@@ -222,7 +170,7 @@ We evaluate each of the **5 Root Causes** against the specific clauses of the **
 - **India MeitY (🟡 MITIGATES)**: §2.3(a) (Classification and Liability, p. 19) notes that liability should be apportioned across the AI value chain, and §2.5 (Accountability/Liability, p. 32) proposes graded liability proportional to function and risk, signalling direction for middleware providers.
 - **China CAC GenAI (🟡 MITIGATES)**: **Article 2** applies the Measures to generative AI services provided to the public in China (excluding purely internal use); **Article 16** exempts academic research and personal non-commercial use; **Article 17** requires a pre-service security assessment and algorithm filing for services with public-opinion attributes or social-mobilisation capabilities.
 
-## 6. The "Memory Layer" Regulatory Blind Spot
+## 5. The "Memory Layer" Regulatory Blind Spot
 The ElizaOS vulnerability demonstration reveals a **structural blind spot across the global AI regulatory landscape**:
 ```
 +---------------------------------------------------------------------------------------------------+

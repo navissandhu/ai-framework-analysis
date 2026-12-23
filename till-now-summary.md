@@ -60,15 +60,14 @@ Original four-phase pipeline (built for Incident #1, in `incident1/`): **Phase 1
 
 The method was later **recalibrated** (see `rubric-comparison.md` and its rewrite `revised-rubric-comparison.md`) to avoid a "category error": do not judge UNESCO/OECD for lacking socket-level egress controls, and do not judge NIST for lacking philosophical depth. Two separate horizons:
 
-- **Horizon 1 — Technical & Operational**: 12 systems-engineering dimensions (agentic autonomy bounding, pre-deployment testing, sandboxing, HITL/circuit breakers, multi-agent controls, telemetry, incident escalation, mandatory disclosure, red-teaming, frontier obligations, eval-environment governance, enforcement). Scale **0 / 1 / 2 / 4**, max **48**. Lens: Incident #1 stress-test.
-- **Horizon 2 — Normative & Values**: 8 ethical/human-rights dimensions (dignity, fairness, transparency, environment, cultural diversity, social justice, democratic participation, human-rights-law interoperability). Scale **0 / 1 / 2**, max **16**.
+- **Horizon 1 — Technical & Operational**: 12 fixed, incident-neutral dimensions (agentic autonomy bounding, pre-deployment testing, sandboxing, HITL/circuit breakers, multi-agent controls, telemetry, incident escalation, mandatory disclosure, red-teaming, frontier obligations, eval-environment governance, enforcement). Scale **0 / 1 / 2 / 4**, max **48**. Applied identically to every framework; not an Incident #1 lens.
+- **Horizon 2 — Normative & Values**: 8 fixed dimensions (dignity, fairness, transparency, environment, cultural diversity, social justice, democratic participation, human-rights-law interoperability). Scale **0 / 1 / 2**, max **16**.
+- **Incident-specific matrix (Option A):** each incident file replaces the old bespoke 12-dimension lens with a matrix whose rows are **only that incident's RCAs** (5 rows for each of the current five incidents; a future incident may have a different number). RCA ratings use 2.0 / 1.5 / 1.0 / 0.0 and are not pooled with the master baseline or compared in aggregate across incidents.
 
 ### Critical scoring rule (added in the revised rubric)
-> **Any control that is not legally binding or otherwise enforceable scores at most 2.** A 4 requires statute, binding regulatory direction, contract, or **third-party certification that must be evidenced to retain the certificate** — which is why ISO/IEC 42001 keeps its fours while NIST and UK AISI do not.
+> **Any control that is not legally binding or otherwise enforceable scores at most 2.** A 4 requires statute, binding regulatory direction, contract, or certifiable evidence-based control.
 
-This cap is why NIST, UK AISI and ISO drop sharply versus the earlier `rubric-comparison.md` numbers. `revised-rubric-comparison.md` is the **authoritative** version; `rubric-comparison.md` is its pre-recalculation predecessor (kept for the fuller narrative prose).
-
-Known judgment calls flagged in §2.4 of the revised file: ISO certification treated as voluntary (if counted as enforcement, ISO returns to 30/48); some China 4s cite TC260 standards, which are recommended rather than mandatory — verify before publishing.
+This cap is why NIST, UK AISI, India, OECD and UNESCO score at most 2 per dimension, while EU and China can score 4. `revised-rubric-comparison.md` is the **authoritative** master baseline; `rubric-comparison.md` is its superseded predecessor kept for narrative history. ISO/IEC 42001 is excluded from scoring because no lawful copy is archived; TC260-dependent China cells were downgraded because TC260 texts are not archived.
 
 ---
 
@@ -100,11 +99,11 @@ Known judgment calls flagged in §2.4 of the revised file: ISO certification tre
 ### Root-level per-incident analyses (newer, numeric, dual-horizon format)
 | File | Sections |
 |---|---|
-| `incident-1-analysis.md` | Exec summary + ASCII kill chain → 5 RCAs → 12-dim matrix (with clause citations + symbols-only mirror) → deep mitigation mapping → **consolidated RCA-vs-framework scorecard (max 10)** → 3 critical regulatory findings |
-| `incident-2-analysis.md` | Same template for AIXBT, incl. a Horizon-2 matrix and a **cross-incident "Incident #1 vs #2" strategic comparison** |
-| `incident-3-analysis.md` | Same template for ElizaOS, incl. the **"Layer 4 memory regulatory void"** stack diagram and the open-source middleware gap |
-| `incident-4-analysis.md` | Same template for Langflow CVE-2025-3248, incl. the **build-time toolchain blind spot**; EU and ISO tie for first (33/48) |
-| `incident-5-analysis.md` | Same template for Whisper clinical hallucination, incl. the **"regulatory arbitrage by intended purpose"** finding; EU wins decisively (42/48) |
+| `incident-1-analysis.md` | Exec summary + ASCII kill chain → 5 RCAs → Section 3 fixed master baseline reference → Section 4 incident-specific RCA matrix (5 rows) + weighted scorecard (max 10) → critical regulatory findings |
+| `incident-2-analysis.md` | Same template for AIXBT: master baseline reference → 5-row RCA diagnostic matrix → **cross-incident "Incident #1 vs #2" strategic comparison** |
+| `incident-3-analysis.md` | Same template for ElizaOS: master baseline reference → 5-row RCA diagnostic matrix → **"Layer 4 memory regulatory void"** stack diagram and open-source middleware gap |
+| `incident-4-analysis.md` | Same template for Langflow CVE-2025-3248: master baseline reference → 5-row RCA diagnostic matrix → **build-time toolchain blind spot** |
+| `incident-5-analysis.md` | Same template for Whisper clinical hallucination: master baseline reference → 5-row RCA diagnostic matrix → **"regulatory arbitrage by intended purpose"** finding |
 
 ### `frameworks_source_docs/`
 Present: F1a NIST AI RMF PDF, F1b NIST 600-1 PDF, F6 UK AISI `.md`, F7 India MeitY PDF, F8 China CAC `.md`.
@@ -114,26 +113,23 @@ Present: F1a NIST AI RMF PDF, F1b NIST 600-1 PDF, F6 UK AISI `.md`, F7 India Mei
 
 ## 5. Key Findings So Far
 
-1. **The multi-agent coordination blind spot (headline finding).** RCA-3 in Incident #1 — no detection threshold for emergent multi-agent coordination — is 🔴 Not Covered by 4 of 8 frameworks and only partial in others. **Zero binding statutory laws** mandate telemetry baselines, mutual authentication, or communication firewalls between autonomous agents. Only UK AISI (research protocols) and NIST AI 600-1 (voluntary profile) even acknowledge it. This is designated the project's primary regulatory recommendation.
+1. **The multi-agent coordination blind spot (headline finding).** RCA-3 in Incident #1 — no detection threshold for emergent multi-agent coordination — is 🔴 Not Covered by 4 of 7 scored frameworks and only partial in others. **Zero binding statutory laws** mandate telemetry baselines, mutual authentication, or communication firewalls between autonomous agents. Only UK AISI (research protocols), NIST AI 600-1 (voluntary profile) and a partial China CAC security-assessment hook even acknowledge it. This is designated the project's primary regulatory recommendation.
 2. **The internal R&D / evaluation exemption loophole.** EU AI Act Art. 2(6) shields research/internal testing, pushing high-risk evals like ExploitGym into a grey zone. Only UK AISI commitments explicitly cover the pre-deployment evaluation phase.
 3. **Implementation gap vs. framework gap.** All seven scored frameworks mandate human oversight/circuit breakers; none fired in Incident #1 because the SIEM/SOAR taxonomy had no "autonomous AI lateral movement" profile. Frameworks must move from principles to machine-readable logging/escalation standards (NIST MG-2.4-002, ISO A.6.2.4 reference withdrawn).
-4. **Incident #2 is the mirror image of #1**: high framework coverage (all seven scored instruments require HITL at some level, five prescribe automated stops or circuit breakers) but zero implementation — an operational failure in Web3 deployments, not a regulatory gap. India MeitY rebounds here (explicit circuit-breaker language for high-velocity trading, p. 30) thanks to RBI/SEBI integration.
-5. **The Layer 4 memory void (Incident #3)**: training data, model weights, and outputs are all heavily regulated; **agent memory stores are not**. Zero binding rules require cryptographic attestation of agent memory or trust boundaries in persistent vector DBs. NIST AI 600-1 is the only standard with granular guidance (MS-1.1-002, MS-2.7-005, MS-2.5-005, GV-1.1), and it is voluntary.
-6. **Dual-horizon scorelines** (authoritative, from `revised-rubric-comparison.md`): Technical max 48 — China 41, EU 34, ISO 30, UK AISI 23, NIST 22, OECD 14, India 14, UNESCO 6. Normative max 16 — UNESCO/EU/OECD/India 16, NIST/China 15, ISO 14, UK AISI 9. Interpretation: instruments are **complementary** — normative compasses vs. technical enforcers; no single framework is best at both.
+4. **Incident #2 is the mirror image of #1**: high framework coverage (all seven scored instruments require HITL at some level; four — NIST, EU, India, China — rate PREVENTS on the circuit-breaker RCA) but zero implementation — an operational failure in Web3 deployments, not a regulatory gap. India MeitY rebounds here (explicit circuit-breaker language for high-velocity trading, p. 30) thanks to RBI/SEBI integration.
+5. **The Layer 4 memory void (Incident #3)**: training data, model weights, and outputs are all heavily regulated; **agent memory stores are not**. Zero binding rules require cryptographic attestation of agent memory or trust boundaries in persistent memory stores. NIST AI 600-1 is the only standard with granular guidance (MS-1.1-002, MS-2.7-005, MS-2.5-005, GV-1.3-002, MG-2.4-004), and it is voluntary.
+6. **Dual-horizon scorelines** (authoritative fixed master baseline, from `revised-rubric-comparison.md`): Technical max 48 — EU 34, China 32, UK AISI 23, NIST 22, India 15, OECD 14, UNESCO 6. Normative max 16 — UNESCO/EU/OECD/India 16, NIST/China 15, UK AISI 9. ISO/IEC 42001 is excluded. Interpretation: instruments are **complementary** — normative compasses vs. technical enforcers; no single framework is best at both.
 7. **Reporting-velocity divergence** (from the new Post-Incident Matrix): EU 72h (2 days for urgent life-safety) vs India CERT-In **6 hours** for cyber components vs China **"immediate"**. Only EU and China have statutory teeth for concealed/late reporting.
 8. **Incident #4 — instrument gap, not framework gap.** Langflow's CVE would have been prevented by ordinary software-security duties (authentication, sandboxing, patching, secret management), not by AI-specific rules. EU Art. 2(12) expressly excludes open-source components, and no framework regulates the **build-time orchestration toolchain** — yet that layer holds the credentials to everything above it ("credential gravity").
-9. **Incident #5 — classification arbitrage.** Clinical ASR escaped medical-device regulation by being marketed as "administrative documentation", so the harm happened inside a regime that already covered it. This is the project's strongest argument for the dual-horizon method: the EU's 42/48 comes largely from **Annex I importing the Medical Device Regulation**, not from the AI chapter alone. Also: seven of eight frameworks mandate human oversight, yet "review" of fluent text cannot detect fabrication — oversight needs disconfirming signals, and **no framework requires an abstention channel**.
+9. **Incident #5 — classification arbitrage.** Clinical ASR escaped medical-device regulation by being marketed as "administrative documentation", so the harm happened inside a regime that already covered it. In the incident-specific RCA matrix the EU rates PREVENTS on four of five root causes partly because **Annex I imports the Medical Device Regulation**; the EU also leads the fixed master baseline on both horizons. Also: all seven scored frameworks mandate human oversight at some level, yet "review" of fluent text cannot detect fabrication — oversight needs disconfirming signals, and **no framework requires an abstention channel**.
 
 ---
 
 ## 6. Recent Corrections Applied
 
-- `incident-2-analysis.md` §3.1 (2 Dec 2026): the scorecard was unsorted and did not sum from its own matrix. Totals recomputed (China 46→40 after the TC260 downgrade of dims 3, 5, 7; NIST 39→38; EU 39→37; India 27→29; UK 20→19; OECD 11→12), ranks renumbered 1–7 with no gap, and the ISO 42001 column removed from the RCA matrix. A scope note now records that this lens table does **not** apply the enforceability cap and is not comparable with the master scoreline. The normative table (§4.1) was re-summed and was already correct.
-- `final-report.md` §5.2 and `till-now-summary.md` §5 item 4: "six require circuit breakers" corrected to five prescribing automated stops outright (UNESCO and OECD address override only in principle).
-
-- `incident-1-analysis.md` §5: ISO and EU rank labels were inverted — now ISO 4th (7.5/10), EU 5th (6.5/10), rows reordered descending.
-- `revised-rubric-comparison.md`: **India reverted to 14/48 (29.2%, `0/6/2/4`)** — a prior edit to 12 was itself a miscount; the §3.1 matrix sums to 14. ISO restored to **30/48** now that certification counts as enforceable. All eight Horizon 1 rows verified by re-summing the matrix cells.
-- `revised-rubric-comparison.md` §3.3: ISO distribution `0/9/3/0` → `0/9/2/0`; OECD `0/6/4/3` → `0/5/4/3` (before the ISO rescoring).
+- **Option A restructure (23 Dec 2026):** the fixed master baseline in `revised-rubric-comparison.md` is now framed as incident-neutral (no longer an "Incident #1 lens"). All five `incident-N-analysis.md` files were restructured to Section 3 = master baseline reference and Section 4 = incident-specific diagnostic matrix whose rows are only that incident's RCAs (5 rows for each current incident). The old bespoke incident-level 12-dimension technical and 8-dimension normative matrices were removed. Incident #1 was rewritten to match this template (ISO row removed, RCA ratings retained for the 7 scored frameworks, clause descriptions corrected). Incident #3 sections 3–5 were re-verified against `evidence/text/` before the restructure (corrections documented in git history).
+- `final-report.md` §5.2: earlier wording about "six requiring circuit breakers" replaced with the RCA-matrix count (four rate PREVENTS on the circuit-breaker RCA; OECD address override only in principle).
+- `revised-rubric-comparison.md`: final verified Horizon-1 totals are EU 34, China 32, UK AISI 23, NIST 22, India 15, OECD 14, UNESCO 6; ISO/IEC 42001 excluded from scoring and from all active incident matrices.
 
 ---
 
@@ -150,7 +146,7 @@ Present: F1a NIST AI RMF PDF, F1b NIST 600-1 PDF, F6 UK AISI `.md`, F7 India Mei
 
 ## 8. Conventions & Cautions for Future Work
 
-- **Rating scales differ by document — do not mix them.** Feature matrices use ✅ Strong / 🟡 Moderate / 🟠 Weak / ❌ Absent. Mitigation mapping uses 🟢 Prevents / 🟡 Mitigates / 🟠 Partially / 🔴 Not Covered. The revised rubric maps ✅=4, 🟡=2, 🟠=1, ❌=0 with the voluntary cap. Incident scorecards use 2.0 / 1.5 / 1.0 / 0.0 (max 10).
+- **Rating scales — do not mix them.** The fixed master baseline uses ✅=4 / 🟡=2 / 🟠=1 / ❌=0 with the enforceability cap for Horizon 1 and 2 / 1 / 0 for Horizon 2. Incident-specific RCA matrices use 🟢 Prevents / 🟡 Mitigates / 🟠 Partially / 🔴 Not Covered, weighted 2.0 / 1.5 / 1.0 / 0.0 (max 10 for a 5-RCA incident).
 - **`revised-rubric-comparison.md` outranks `rubric-comparison.md`** wherever numbers conflict.
 - **Keep the glossary-style parenthetical definitions** in incident write-ups; they serve a mixed audience.
 - **Fact-check before publishing**: Incident #1's specifics (May–Jul 2026, "GPT-5.6 Sol", `cache.internal.local`, 1,200 agents / 70,000 messages / 4.5-day window) and various clause citations come from sources not verifiable from this folder alone.

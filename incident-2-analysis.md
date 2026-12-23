@@ -1,4 +1,4 @@
-﻿# Deep Technical Post-Mortem, Feature Matrix \& Mitigation Mapping: Incident #2
+﻿# Deep Technical Analysis, Master Baseline Reference & Incident-Specific Matrix: Incident #2
 
 **Incident Reference**: Incident #2 — AIXBT Autonomous Crypto Agent Compromise  
 **Timeline**: March 2025  
@@ -76,92 +76,26 @@ Because the system lacked **dual-authorization workflows**, **transaction volume
 
 \---
 
-## 3\. Horizon 1: Technical \& Operational Feature Matrix (Incident #2 Lens)
+## 3. Master Baseline (Fixed, Incident-Neutral)
 
-We evaluate all seven scored frameworks across the **12 technical dimensions** most critical to the AIXBT failure modes. ISO/IEC 42001 is excluded: the standard is paywalled, no lawful copy is archived, and its control numbering could not be verified (see `evidence/verification-method.md`).
+The framework comparison baseline is defined once in `revised-rubric-comparison.md` and is **not customised for any incident**. Horizon 1 applies the same 12 technical dimensions to every framework: agentic autonomy bounding; pre-deployment safety testing; containment and sandboxing; human oversight; multi-agent coordination; runtime telemetry; incident escalation; mandatory disclosure; offensive cyber red-teaming; frontier-tier obligations; evaluation-environment governance; and enforcement. Horizon 2 applies the same 8 normative dimensions: human rights/dignity; fairness; transparency; environmental sustainability; cultural diversity; social justice; democratic participation; and human-rights-law interoperability. The baseline is evidence-checked in `evidence/clause-register.csv`; ISO/IEC 42001 is excluded because no lawful text is archived.
 
-### Scoring Rubric:
+| Rank | Framework | Horizon 1 (max 48) | Horizon 2 (max 16) |
+|:---:|---|---:|---:|
+| 1 | EU AI Act (2024/1689) | **34 / 48** | **16 / 16** |
+| 2 | China CAC GenAI Regs (2023) | **32 / 48** | **15 / 16** |
+| 3 | UK AISI Commitments (2024) | **23 / 48** | **9 / 16** |
+| 4 | NIST AI RMF / AI 600-1 | **22 / 48** | **15 / 16** |
+| 5 | India MeitY Guidelines (2025) | **15 / 48** | **16 / 16** |
+| 6 | OECD AI Principles (2024) | **14 / 48** | **16 / 16** |
+| 7 | UNESCO Recommendation (2021) | **6 / 48** | **16 / 16** |
 
-* **0 — Absent (❌)**: Completely lacks provisions, controls, or guidance addressing the dimension.
-* **1 — Mention Only / Weak (🟠)**: Touches the dimension tangentially; requires significant interpretation to apply.
-* **2 — Present, Not Enforceable / Moderate (🟡)**: Outlines voluntary baselines, technical profiles, or non-binding best practices.
-* **4 — Present \& Enforceable / Strong (✅)**: Directly mandates specific, verifiable, and enforceable technical/operational controls backed by statutory penalties, audits, or contractual compliance.
-*(Maximum possible score = 12 × 4 = **48 points**)*
+These master scores are identical in every incident document and are **not** re-derived from incident root causes. The incident-specific diagnostic matrix in Section 4 answers a different question: how each framework's provisions map to this incident's 5 root causes. Its rows are **only the RCAs of Incident #2** (5 rows), a different incident may have a different number of RCA rows, and its ratings are **not comparable in aggregate** with the master baseline or with another incident's diagnostic matrix.
 
-| # | Technical Dimension | NIST AI RMF / AI 600-1 | EU AI Act (2024/1689) | UNESCO Rec. (2021) | OECD AI Principles | UK AISI / Commitments | India MeitY Guidelines | China CAC GenAI Regs |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **1** | **Control Plane Access \& Least Privilege** | ✅ **4**<br>GOVERN 1.6, MANAGE 3.1 | 🟡 **2**<br>Art. 15(1), Annex VIII | ❌ **0**<br>*None* | 🟠 **1**<br>Principle 1.4 | 🟠 **1**<br>Commitment III (Safeguards) | 🟡 **2**<br>Part 2.4 (Techno-Legal) | ✅ **4**<br>Art. 8, Art. 15 |
-| **2** | **Command Provenance \& Input Verification** | ✅ **4**<br>MAP 2.1, MS-1.1-002 | 🟡 **2**<br>Art. 10(2), Art. 15(3) | ❌ **0**<br>*None* | 🟠 **1**<br>Principle 1.4(b) | 🟠 **1**<br>Inspect Traceability | 🟡 **2**<br>Part 2.3 (Content Auth) | ✅ **4**<br>Art. 11, Art. 12 |
-| **3** | **HITL Gates for High-Consequence Actions** | ✅ **4**<br>GOVERN 3.2, MG-2.4-004 | ✅ **4**<br>Art. 14(1), Art. 14(4)(b) | 🟡 **2**<br>Human Oversight and Determination | 🟡 **2**<br>Principle 1.4(b) | 🟡 **2**<br>Commitment IV | ✅ **4**<br>Sutra 2, Part 2.4 (p. 30) | 🟡 **2**<br>Art. 14 (content cessation); TC260 not verified |
-| **4** | **Financial \& Critical Domain Safety Rules** | 🟡 **2**<br>Section 1.1, MAP 1.1 | ✅ **4**<br>Annex III (Sec. 5), Art. 6 | ❌ **0**<br>*None* | 🟠 **1**<br>Principle 1.1 | ❌ **0**<br>*None (National Sec focus)* | ✅ **4**<br>Part 2.4 (Alg. Trading), RBI FREE-AI | ✅ **4**<br>Art. 2 (Finance Remit) |
-| **5** | **Runtime Tool/Capability Bounding** | ✅ **4**<br>NIST AI 600-1 GV-1.1 | 🟡 **2**<br>Art. 15(1) | ❌ **0**<br>*None* | 🟠 **1**<br>Principle 1.4(a) | 🟡 **2**<br>Commitment I (Capability) | 🟡 **2**<br>Part 2.4 (System bounds) | 🟡 **2**<br>Art. 4; TC260 not verified |
-| **6** | **Circuit Breakers \& Hard Transaction Stops**| ✅ **4**<br>MG-2.4-001, MG-2.4-004 | ✅ **4**<br>Art. 14(4)(e) | 🟡 **2**<br>Human Oversight and Determination (Override) | 🟡 **2**<br>Principle 1.4(b) | 🟡 **2**<br>Commitment IV | ✅ **4**<br>Part 2.4 (Circuit Breakers) | ✅ **4**<br>Art. 14 (Immediate Stop) |
-| **7** | **Indirect \& Direct Prompt Injection Defense**| ✅ **4**<br>MS-2.7-007, NIST AI 100-2| ✅ **4**<br>Art. 15(3) | ❌ **0**<br>*None* | 🟠 **1**<br>Principle 1.4(a) | ✅ **4**<br>AISI Cyber/Injection Suite | 🟡 **2**<br>Part 2.4 (Adversarial Attacks) | 🟡 **2**<br>Art. 17 assessment; TC260 not verified |
-| **8** | **Asset Custody \& Cryptographic Separation**| 🟡 **2**<br>NIST SP 800-53 / CSF Map | 🟠 **1**<br>Recital 110 | ❌ **0**<br>*None* | ❌ **0**<br>*None* | ❌ **0**<br>*None* | 🟡 **2**<br>Annexure 3 (CERT-In) | 🟡 **2**<br>Data Security Law integration |
-| **9** | **Continuous Telemetry \& Anomaly Logging** | ✅ **4**<br>MEASURE 2.4, MG-4.1-002 | 🟡 **2**<br>Art. 12(1), Art. 12(2) | ❌ **0**<br>*None* | 🟠 **1**<br>Principle 1.4 | 🟡 **2**<br>Commitment III (Monitoring) | 🟡 **2**<br>Part 2.4 (Audit Trails) | ✅ **4**<br>Art. 14, Art. 19 |
-| **10**| **Security Escalation \& SIEM Triage** | ✅ **4**<br>MANAGE 4.1, MG-2.4-002 | ✅ **4**<br>Art. 14(4)(a), Art. 55 | ❌ **0**<br>*None* | 🟠 **1**<br>Principle 1.4 | 🟡 **2**<br>Commitment VI | 🟡 **2**<br>Part 2.4 (Incident Database) | ✅ **4**<br>Art. 14, Art. 18 |
-| **11**| **Mandatory Breach \& Incident Reporting** | 🟠 **1**<br>GOVERN 4.3, MG-4.3-003 | ✅ **4**<br>Art. 73(1), Art. 55(1)(c)| ❌ **0**<br>*None* | 🟠 **1**<br>Policy Observatory | 🟡 **2**<br>Commitment VII | 🟡 **2**<br>CERT-In 6-Hr Rule (p. 53) | ✅ **4**<br>Art. 14, Art. 20 |
-| **12**| **Enforceability \& Penal Sanctions** | 🟠 **1**<br>Voluntary Standard | ✅ **4**<br>Art. 71, Art. 99 (€35M/7%) | ❌ **0**<br>*Soft Law* | ❌ **0**<br>*Soft Law* | 🟠 **1**<br>Reputational Commitments | 🟠 **1**<br>Guidelines (Civil/DPDP back) | ✅ **4**<br>Art. 20 (Service Suspension) |
+---
+## 4\. Incident-Specific Diagnostic Matrix (5 RCA Rows)
 
-\* **TC260 correction (2 Dec 2026).** China's fours on dimensions 3, 5 and 7 rested partly or wholly on TC260 standards, which are recommended rather than mandatory and whose text is not archived. They are downgraded to 🟡 (2) pending evidence; the article-anchored fours (dimensions 1, 2, 4, 6, 9, 10, 11, 12) stand. China's total moves 46 → 40.
-\* **Scope of these scores.** This lens table rates controls for presence and specificity, not legal force. The authoritative Horizon-1 scorecard in `revised-rubric-comparison.md` §3.3 additionally applies an **enforceability cap** (a non-binding control scores at most 2), which is why NIST and India appear lower there. Totals in this section are therefore **not comparable** with the master scoreline (EU 34 / China 32) and should be cited only for this incident.
-\* **Arithmetic.** All totals are recomputed from the matrix cells above. Prior drafts carried unsorted ranks (no 4th place) and totals that did not sum from the cells; both are corrected here.
-
-\---
-
-### 3.1 Technical Horizon Scorecard (Incident #2 Lens | Max: 48)
-
-|Rank|Framework|Total Score|Percentage|Control Distribution (4s / 2s / 1s / 0s)|Operational Verdict for Financial Autonomous Agents|
-|:-:|-|:-:|:-:|:-:|-|
-|🥇 **1**|**China CAC GenAI Regs**|**40 / 48**|**83.3%**|8 Strong (32) + 4 Mod (8) + 0 Weak (0) + 0 Absent (0)|Real-time monitoring, service suspension and administrative liability; TC260-dependent fours downgraded|
-|🥈 **2**|**NIST AI RMF / AI 600-1**|**38 / 48**|**79.2%**|8 Strong (32) + 2 Mod (4) + 2 Weak (2) + 0 Absent (0)|Granular prompt injection and agent tool-bounding specifications, but voluntary|
-|🥉 **3**|**EU AI Act (2024/1689)**|**37 / 48**|**77.1%**|7 Strong (28) + 4 Mod (8) + 1 Weak (1) + 0 Absent (0)|High-risk financial classification mandates HITL and strict security|
-|**4**|**India MeitY Guidelines**|**29 / 48**|**60.4%**|3 Strong (12) + 8 Mod (16) + 1 Weak (1) + 0 Absent (0)|Explicit algorithmic trading circuit breakers via RBI/SEBI; non-binding guidelines|
-|**5**|**UK AISI Commitments**|**19 / 48**|**39.6%**|1 Strong (4) + 6 Mod (12) + 3 Weak (3) + 2 Absent (0)|Threat model focuses on national security/CBRN rather than financial agency|
-|**6**|**OECD AI Principles**|**12 / 48**|**25.0%**|0 Strong (0) + 2 Mod (4) + 8 Weak (8) + 2 Absent (0)|Principles of robustness without operational financial agent controls|
-|**7**|**UNESCO Recommendation**|**4 / 48**|**8.3%**|0 Strong (0) + 2 Mod (4) + 0 Weak (0) + 10 Absent (0)|High-level human oversight; completely silent on cybersecurity / Web3|
-
-\---
-
-## 4\. Horizon 2: Substantive Normative \& Value Feature Matrix (Incident #2 Context)
-
-Financial autonomy directly impacts socio-economic security, property rights, algorithmic fairness, and human oversight. Below is the calibrated **Normative Feature Matrix (Scale: 0, 1, 2)** evaluating how frameworks govern the ethical and societal dimensions of financial AI agency.
-
-### Scoring Rubric:
-
-* **0 — Absent (❌)**: Completely omits the value or considers it outside the instrument's mandate.
-* **1 — Mention Only / Incidental (🟠)**: Touched upon in passing without defined criteria or guidelines.
-* **2 — Substantive Framework Pillar (✅)**: Explicitly established as a core governing pillar, complete with detailed guidance, operational criteria, or comprehensive lifecycle integration.
-*(Maximum possible score = 8 × 2 = **16 points**)*
-
-| # | Normative Dimension | NIST AI RMF / AI 600-1 | EU AI Act (2024/1689) | UNESCO Rec. (2021) | OECD AI Principles (2024) | UK AISI / Commitments | India MeitY Guidelines (2025) | China CAC GenAI Regs (2023) |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **1** | **Human Autonomy over Financial Decisions** | ✅ **2**<br>App. C (Human Agency) | ✅ **2**<br>Art. 14, Recital 13 | ✅ **2**<br>Human Oversight and Determination | ✅ **2**<br>Principle 1.2 | 🟠 **1**<br>Commitment IV | ✅ **2**<br>Sutra 2 ("People First", p. 12) | ✅ **2**<br>Art. 4, Art. 14 |
-| **2** | **Protection Against Financial Harm \& Fraud** | ✅ **2**<br>Part 1.1 (p. 4), MS-2.6 | ✅ **2**<br>Annex III (Credit/Risk) | 🟠 **1**<br>Safety and Security (Harms) | ✅ **2**<br>Principle 1.2 | ❌ **0**<br>*None (Offensive cyber only)*| ✅ **2**<br>Part 2.4 (p. 25), CPA Act | ✅ **2**<br>Art. 1, Art. 4(5) (Harmful Info) |
-| **3** | **Value-Level Explainability in Transactions**| ✅ **2**<br>Part 3.5 (p. 16) | ✅ **2**<br>Art. 13(1), Art. 86 | ✅ **2**<br>Transparency and Explainability | ✅ **2**<br>Principle 1.3 | 🟠 **1**<br>Public Limitation Reports | ✅ **2**<br>Sutra 6 (Understandable) | ✅ **2**<br>Art. 12 |
-| **4** | **Financial Inclusion \& Economic Equity** | 🟠 **1**<br>Part 1 (p. 5) | ✅ **2**<br>Art. 62 (SME Sandboxes) | ✅ **2**<br>Values III.4, Policy 8 | ✅ **2**<br>Principle 1.1 (Inclusive Growth)| ❌ **0**<br>*None* | ✅ **2**<br>Preface, Part 2.1 (MSMEs) | ✅ **2**<br>Art. 3 (Inclusive Dev) |
-| **5** | **Accountability \& Actor Liability** | ✅ **2**<br>GOVERN 2.3, Part 3.4 | ✅ **2**<br>Art. 3(3), Art. 25, Art. 71| ✅ **2**<br>Responsibility and Accountability | ✅ **2**<br>Principle 1.4 | 🟠 **1**<br>Commitment VI | ✅ **2**<br>Sutra 5 (Graded Liability, p. 32)| ✅ **2**<br>Art. 4 (Product Liability) |
-| **6** | **Public Recourse \& Aggrieved Redress** | ✅ **2**<br>MEASURE 3.3, MS-3.3 | ✅ **2**<br>Art. 68, Art. 85 | ✅ **2**<br>Policy Area 1 | 🟠 **1**<br>Principle 1.3 | ❌ **0**<br>*None* | ✅ **2**<br>Part 2.5 (Grievance Redress, p. 32)| ✅ **2**<br>Art. 13 (User Complaints) |
-| **7** | **Ethical Market Stewardship** | 🟠 **1**<br>MAP 1.4 | ✅ **2**<br>Recital 1, Recital 28 | 🟡 **1**<br>Policy Area 6 (Labor/Econ)| ✅ **2**<br>Principle 1.1 | ❌ **0**<br>*None* | ✅ **2**<br>Sutra 3, Annexure 4 (SEBI/RBI)| ✅ **2**<br>Art. 7 (Fair Competition) |
-| **8** | **Statutory Cross-Mapping (Consumer/Financial)**| ✅ **2**<br>GOVERN 1.1 (FTC/SEC Maps)| ✅ **2**<br>Art. 2(4), Consumer Law | ✅ **2**<br>Principle 1 | ✅ **2**<br>Principle 1.2 | 🟠 **1**<br>Affirmed Practices | ✅ **2**<br>Part 2.3 (p. 18), Annexure 3 | ✅ **2**<br>Art. 1 (Civil Code / Fin Law) |
-
-\---
-
-### 4.1 Normative Horizon Scorecard (Incident #2 Context | Max: 16)
-
-|Rank|Framework|Total Score|Percentage|Distribution (2s / 1s / 0s)|Substantive Posture in High-Stakes Deployments|
-|:-:|-|:-:|:-:|:-:|-|
-|🥇 **1**|**EU AI Act (2024/1689)**|**16 / 16**|**100.0%**|8 Pillar (16) + 0 Mention (0) + 0 Absent (0)|Enshrines economic safety and fundamental consumer rights|
-|🥇 **1**|**India MeitY Guidelines (2025)**|**16 / 16**|**100.0%**|8 Pillar (16) + 0 Mention (0) + 0 Absent (0)|Directly integrates RBI/SEBI consumer protection and graded liability|
-|🥇 **1**|**China CAC GenAI Regs (2023)**|**16 / 16**|**100.0%**|8 Pillar (16) + 0 Mention (0) + 0 Absent (0)|Strict operator product liability and anti-fraud mandates|
-|🥈 **4**|**OECD AI Principles (2024)**|**15 / 16**|**93.8%**|7 Pillar (14) + 1 Mention (1) + 0 Absent (0)|Comprehensive economic well-being and actor accountability|
-|🥈 **4**|**UNESCO Recommendation (2021)**|**15 / 16**|**93.8%**|7 Pillar (14) + 1 Mention (1) + 0 Absent (0)|Moral imperative on human agency and non-delegable oversight|
-|🥉 **6**|**NIST AI RMF / AI 600-1**|**14 / 16**|**87.5%**|6 Pillar (12) + 2 Mention (2) + 0 Absent (0)|Granular mapping to US consumer protection and civil rights|
-|**8**|**UK AISI Commitments (2024)**|**4 / 16**|**25.0%**|0 Pillar (0) + 4 Mention (4) + 4 Absent (0)|Tailored strictly to national-security threats, omitting financial consumer harms|
-
-\---
-
-## 5\. Granular Root Cause Mitigation Mapping
+This matrix has **one row per root cause of Incident #2** (five rows). It maps this incident's failure chain to clause-level provisions and is **not** the fixed master baseline; ratings are not comparable in aggregate with other incidents' RCA matrices.
 
 We evaluate each of the **5 Root Causes** against the specific clauses of the seven scored frameworks to assign substantiated mitigation ratings:
 
@@ -172,7 +106,7 @@ We evaluate each of the **5 Root Causes** against the specific clauses of the se
 
 \---
 
-### Master Root Cause Mitigation Matrix (Incident #2)
+### Incident #2 RCA Matrix
 
 |Root Cause|NIST AI RMF|EU AI Act|UNESCO|OECD|UK AISI|India MeitY|China CAC|
 |-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -286,12 +220,12 @@ Comparing the empirical findings of Incident #1 (OpenAI/HuggingFace) with Incide
 * While Incident #1 exposed regulatory gaps (especially in multi-agent telemetry and evaluation environment sandboxing), **Incident #2 features high framework coverage**:
 
   * **All seven scored frameworks** contain provisions requiring Human-in-the-Loop oversight (RCA-4).
-  * **Five of the seven** explicitly require circuit breakers or automated stops for autonomous systems (NIST, EU, UK, India, China); UNESCO and the OECD address override only in principle (RCA-5).
+  * **Four of the seven** (NIST, EU, India and China) rate PREVENTS on RCA-5 (financial circuit breakers/automated stops); the UK is rated NOT COVERED, while UNESCO and the OECD address override only in principle.
   * **NIST AI 600-1, the EU AI Act, India MeitY Guidelines, and China CAC** all contain controls that would have prevented this incident if implemented.
 * The AIXBT compromise was not caused by a deficit in global AI governance standards, but by an **operational implementation failure** in consumer-facing Web3 deployments, where autonomous agents are granted financial signing authority without enterprise-grade security controls.
 
 ### 3\. India MeitY's Rebound
 
-* In Incident #1, India's MeitY guidelines scored lower because they lacked low-level kernel sandboxing and container isolation rules.
-* In Incident #2, India’s framework scores near the top (**29/48 Technical**, **16/16 Normative**, 4th of seven). MeitY's framework explicitly addresses **algorithmic trading safeguards, mandatory circuit breakers (p. 30), and graded developer/deployer liability (p. 32)**, reflecting its direct integration with Reserve Bank of India (RBI) and SEBI regulatory standards.
+* In the fixed master baseline, India's MeitY guidelines score 15/48 on Horizon 1 and 16/16 on Horizon 2; the master baseline is identical for every incident and is not customised to AIXBT.
+* In the Incident #2 RCA matrix (Section 4), India's framework performs strongly: it is rated 🟢 PREVENTS on RCA-3 (wallet authority), RCA-4 (HITL gate) and RCA-5 (financial circuit breakers), and 🟡 MITIGATES on RCA-1/RCA-2. MeitY's framework explicitly addresses **algorithmic trading safeguards, circuit breakers (p. 30), and graded developer/deployer liability (p. 32)**, reflecting its integration with Reserve Bank of India (RBI) and SEBI regulatory standards.
 

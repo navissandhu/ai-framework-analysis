@@ -3,14 +3,14 @@
 ---
 ## 1. Executive Summary
 This document compares **8 AI safety and regulatory frameworks** across two horizons:
-1. **Technical & Operational Guardrails**, stress-tested against a reported 2026 incident involving OpenAI evaluation agents and Hugging Face production systems (Incident #1).
+1. **Technical & Operational Guardrails**, a fixed, incident-neutral baseline applied identically to every framework across all five incidents.
 2. **Normative & Foundational Values**, assessing constitutional, ethical, and societal principles.
 The two horizons use separate rubrics. Charters such as UNESCO (2021) or the OECD Principles are not penalized for lacking compiler checks or penal sanctions, because those belong to domestic law and engineering standards. Technical standards are not penalized for lacking philosophical depth.
-**Key results**
-- **Technical Horizon (max 48):** China CAC 41, EU AI Act 34, ISO/IEC 42001 30, UK AISI 23, NIST AI RMF 22, OECD 14, India MeitY 14, UNESCO 6.
-- **Normative Horizon (max 16):** UNESCO, EU AI Act, OECD, and India MeitY score 16. NIST and China score 15, ISO scores 14, and UK AISI scores 9.
-- **Multi-agent coordination** is the largest gap across all frameworks.
-**Limitation:** Clause citations were not re-verified against primary texts for this revision. Treat them as provisional until checked.
+**Key results (final evidence-checked scores)**
+- **Technical Horizon (max 48):** EU AI Act 34, China CAC 32, UK AISI 23, NIST AI RMF 22, India MeitY 15, OECD 14, UNESCO 6. ISO/IEC 42001 is excluded.
+- **Normative Horizon (max 16):** UNESCO, EU AI Act, OECD and India MeitY score 16; NIST and China score 15; UK AISI scores 9.
+- **Multi-agent coordination** is the largest gap across the scored frameworks.
+**Evidence basis:** clause citations are verified against the archived full texts and recorded in `evidence/clause-register.csv` (see `evidence/verification-report.md`); page spot-checks against page images remain advisable before external citation.
 ---
 ## 2. Methodology & Rubric Recalibration
 ### 2.1 The Category Error
@@ -18,7 +18,7 @@ Benchmarks that score every framework against one checklist, from human dignity 
 ### 2.2 Dual-Horizon Architecture
 | | Horizon 1: Technical & Operational | Horizon 2: Normative & Value |
 |---|---|---|
-| Lens | Incident #1 stress-test | Doctrinal completeness |
+| Basis | Fixed incident-neutral baseline | Fixed normative baseline |
 | Dimensions | 12 systems-engineering attributes | 8 ethical/human-rights dimensions |
 | Scale | 0, 1, 2, 4 (max 48) | 0, 1, 2 (max 16) |
 | Objective | Measure direct failure mitigation | Measure substantive depth |
@@ -33,11 +33,14 @@ Benchmarks that score every framework against one checklist, from human dignity 
 - **1, Incidental (🟠):** Mentioned in passing without defined criteria.
 - **0, Absent (❌):** Omitted or outside the instrument's mandate.
 ### 2.4 Judgment Calls
-- **China CAC:** Some fours also cite TC260 standards, which are generally recommended rather than mandatory. Those scores hold only where each four is anchored in the Measures' articles. Confirm before publishing.
+- **China CAC:** four TC260-dependent cells were downgraded because TC260 texts are not archived; article-anchored scores remain.
+- **ISO/IEC 42001:** excluded from scoring because the standard is paywalled and no lawful copy is archived.
 ---
-## 3. Horizon 1: Technical Feature Matrix & Incident #1
+## 3. Horizon 1: Technical Baseline Matrix (12 Dimensions)
 
-### 3.1 Technical Feature Matrix (12 Dimensions)
+### 3.1 Technical Baseline Matrix (12 Dimensions)
+
+The 12 dimensions below are the project's **fixed master baseline**, applied identically to all frameworks and all five incidents. They are not an Incident #1 lens and are not re-derived from incident root causes. Each incident file separately provides an incident-specific diagnostic matrix whose rows are only that incident's RCAs.
 Symbols: ✅ = 4 (Strong), 🟡 = 2 (Moderate), 🟠 = 1 (Weak), ❌ = 0 (Absent).
 
 | # | Dimension | NIST AI RMF / 600-1 | EU AI Act | UNESCO | OECD | UK AISI | India MeitY | China CAC |
@@ -103,7 +106,7 @@ Notes on specific cells:
 ## 5. Synthesis: The Global AI Governance Topology
 The dual-axis chart .
 
-comprehensive **Post-Incident Governance & Reporting Matrix** across the 8 frameworks, structured along **10 critical parameters**:
+comprehensive **Post-Incident Governance & Reporting Matrix** across the seven scored frameworks, structured along **10 critical parameters**:
 1. **Statutory Trigger Threshold**: What qualifies as a reportable incident? (Traditional cyber breach vs. AI-specific harm vs. systemic/safety malfunction).
 2. **Mandatory Reporting Time Window**: What is the strict chronological deadline to report once an incident is discovered?
 3. **Designated Recipient / Reporting Authority**: Who must receive the notification? (Nodal AI office vs. sectoral regulator vs. CSIRT/LEAs vs. public).
@@ -140,4 +143,4 @@ comprehensive **Post-Incident Governance & Reporting Matrix** across the 8 frame
    - Under the **EU AI Act (Art. 73)**, **NIST AI 600-1 (App. A.1.8)**, and **China's CAC (Art. 14)**, reporting triggers on **AI-specific operational failure**—such as algorithmic discrimination, fundamental rights violations, model drift, or loss of system control—even if no data was exfiltrated.
 3. **Statutory Teeth vs. Soft Law Cooperation**:
    - Only **two frameworks** have direct statutory power to punish concealed or delayed incident reporting: the **EU AI Act** (fines up to €35M / 7% turnover) and **China CAC** (immediate suspension of service, platform takedown, and administrative sanctions under the Cybersecurity Law). 
-   - All other frameworks rely on management system non-conformities (ISO 42001) or voluntary reputational incentives (NIST, UK AISI, OECD).
+   - All other frameworks rely on voluntary reputational incentives (NIST, UK AISI, OECD, UNESCO) or non-binding guidelines (India).
